@@ -7,14 +7,14 @@
 
 ## Overview
 
-**PAVI Motion Engine (PME)** separates **declarative scene authoring** (compact JSON compatible with small/free LLMs) from **deterministic rendering & audio synthesis**:
+**Beyond Motion Engine (BME)** separates **declarative scene authoring** (compact JSON compatible with small/free LLMs) from **deterministic rendering & audio synthesis**:
 
 1. **Visual Reference Engine (`visual-port02/` — `PORT-02`)**
    - Python/Chromium reference runtime with `Natural Motion P0.2.1`, `Cinematic Camera Motion` (`PME-Camera/0.1`), `Acting`, `Traffic Sign`, and `Miniature` scene layers.
    - Orchestration CLI & API (`portable/cli.py`, `portable/api.py`): `validate`, `compile`, `preview`, `render`, `export`, `produce`, `snapshot`.
    - Includes **108 SHA-256 verified files**, numerical motion fixtures (`fixtures/port_fixtures.json`), and real rendered MP4 evidence (`evidence/C-approved.mp4`, `evidence/C-replayed.mp4`, `evidence/meeting.mp4`).
 
-2. **PAVI Audio Engine (`audio-pae-port03/` — `PAE PORT-03`)**
+2. **Beyond Audio Engine (`audio-pae-port03/` — `PAE PORT-03`)**
    - Portable JavaScript audio runtime (`pae.js`, `av.js`, `port02.js`) with deterministic SoundBank ordering (`midi -> audio.length -> note`) and Node/browser PCM parity tooling.
    - **100% CC0 1.0 / Public Domain SoundBank** (`free-sfx-library` + `VSCO-2-CE`) with SHA-256 provenance documented in [`audio-pae-port03/LICENSES.md`](audio-pae-port03/LICENSES.md).
    - Preserves explicit failure & open-item logs in [`audio-pae-port03/FREEZE_MANIFEST.json`](audio-pae-port03/FREEZE_MANIFEST.json) (`preservedFailures` and `openItems`).
@@ -50,7 +50,7 @@ Three different AI models were tasked with authoring, validating, and rendering 
 ## Repository Structure
 
 ```text
-pavi-motion-engine/
+beyond-motion-engine/
 ├── visual-port02/           # PORT-02 Python/Chromium visual reference runtime, CLI, fixtures, and MP4 evidence
 │   ├── portable/            # CLI (cli.py), orchestration API (api.py), schema, catalog, and portable tests
 │   ├── runtime/             # Natural Motion P0.2.1, Cinematic Camera, Acting, Traffic Sign, Miniature
