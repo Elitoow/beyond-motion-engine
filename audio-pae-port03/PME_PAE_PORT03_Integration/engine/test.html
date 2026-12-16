@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>PAE Portable — browser test</title></head>
+<body>
+<pre id="result">running…</pre>
+<script>
+// A module that fails to import never runs its body, so nothing would ever be written
+// and the page would look like it is still busy. These hooks run for classic scripts and
+// module evaluation alike, and put the reason where the harness can read it.
+(function () {
+  const out = document.getElementById("result");
+  function fail(what, detail) {
+    out.textContent = "RESULT_START\n" + JSON.stringify(
+      { ok: false, stage: what, error: String(detail) }, null, 1) + "\nRESULT_END";
+  }
+  window.addEventListener("error", (e) => {
+    fail("window.error", (e.message || "") + " @ " + (e.filename || "") + ":" + (e.lineno || ""));
+  }, true);
+  window.addEventListener("unhandledrejection", (e) => {
+    fail("unhandledrejection", (e.reason && (e.reason.stack || e.reason.message)) || e.reason);
+  });
+})();
+</script>
+<script type="module">
+/**
+ * Browser self-test.
+ *
+ * This page runs the real runtime in a real browser engine and writes a machine-readable
+ * result into the DOM, so a headless run can be checked without a person watching.
+ *
+ * It reports the metrics that decide whether the port is faithful:
+ *
+ *   samples     how long the render is
+ *   peakDb      the loudest sample
+ *   sha256      of the exported 24-bit WAV bytes
+ *
+ * The same scenario is rendered by tools/portable/node_reference.mjs against the original
+ * Node engine. If the hashes match, the browser produced the same bytes, which is a
+ * stronger statement than "it sounds similar".
+ */
+import { createEngine, measure } from "./pae.js";
+
+const out = document.getElementById("result");
+const lines = [];
+function say(...a) { lines.push(a.join(" ")); out.textContent = lines.join("\n"); }
+
+async function sha256(bytes) {
+  const d = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+const SAMPLE_PER_FRAME = 2000;
+
+async function run() {
+  const t0 = performance.now();
+  const engine = await createEngine({ assetsUrl: "./assets" });
+  const loadMs = performance.now() - t0;
+
+  const result = {
+    ok: true,
+    engine: {
+      sampleRate: engine.sampleRate,
+      sounds: [...engine.bank.soundIds()].sort(),
+      instruments: [...engine.bank.instrumentIds()].sort(),
+      foleyEntries: (engine.foley.entries || []).map((e) => e.id).sort(),
+      loadMs: Math.round(loadMs),
+    },
+    checks: {},
+    renders: {},
+  };
+
+  // ---- 1. music -------------------------------------------------------
+  const music = engine.renderMusic({
+    seconds: 3, instrument: "inst_harp", intensity: 0.45, seed: 2024, targetPeakDb: -18,
+  });
+  const mMusic = measure(music);
+  const musicBytes = engine.exportWav(music, { bitDepth: 24 });
+  result.renders.music = {
+    samples: music.length,
+    peakDb: Number(mMusic.peakDb.toFixed(4)),
+    gatedDb: Number(mMusic.gatedDb.toFixed(4)),
+    bytes: musicBytes.length,
+    sha256: await sha256(musicBytes),
+  };
+  result.checks.musicRendered = music.length > 0;
+
+  // ---- 2. events ------------------------------------------------------
+  const seconds = 3;
+  const bus = engine.mix([], seconds);
+  const placed = [];
+  for (const [frame, id, gainDb] of [[12, "step_wood", 0], [24, "metal_clang", -3],
+                                     [48, "door_close", 0]]) {
+    const buf = engine.loadSound(id);
+    if (!buf) { result.checks[`event_${id}`] = false; continue; }
+    const at = frame * SAMPLE_PER_FRAME;
+    const len = Math.min(buf.length, bus.length - at);
+    const g = Math.pow(10, gainDb / 20);
+    for (let c = 0; c < 2; c++) {
+      const src = buf.channels[Math.min(c, buf.numberOfChannels - 1)];
+      for (let i = 0; i < len; i++) bus.channels[c][at + i] += src[i] * g;
+    }
+    placed.push({ frame, id, atSample: at, gainDb, found: true });
+  }
+  const mFx = measure(bus);
+  const fxBytes = engine.exportWav(bus, { bitDepth: 24 });
+  result.renders.effects = {
+    samples: bus.length,
+    peakDb: Number(mFx.peakDb.toFixed(4)),
+    gatedDb: Number(mFx.gatedDb.toFixed(4)),
+    bytes: fxBytes.length,
+    sha256: await sha256(fxBytes),
+  };
+  result.events = placed;
+  result.checks.eventsRendered = placed.length === 3;
+
+  // ---- 3. mix ---------------------------------------------------------
+  const master = engine.mix([music, bus], seconds);
+  const mMaster = measure(master);
+  const masterBytes = engine.exportWav(master, { bitDepth: 24 });
+  result.renders.master = {
+    samples: master.length,
+    seconds: Number(mMaster.seconds.toFixed(6)),
+    peakDb: Number(mMaster.peakDb.toFixed(4)),
+    gatedDb: Number(mMaster.gatedDb.toFixed(4)),
+    bytes: masterBytes.length,
+    sha256: await sha256(masterBytes),
+  };
+  result.checks.mixRendered = master.length === seconds * 48000;
+
+  // ---- 4. silence is a decision, not a failure ------------------------
+  const silent = engine.renderEvents(
+    [{ objectId: "x", action: "body_land", frame: 12, material: "grass",
+       intensity: 0.5, speed: 0.5, position: { x: 0, distance: 0.3 },
+       intent: "silent" }],
+    { seconds: 1 });
+  result.checks.silentIntentProducesNoSound =
+    silent.placed.length === 0 && silent.silenced.length === 1;
+
+  // ---- 5. determinism -------------------------------------------------
+  const again = engine.renderMusic({
+    seconds: 3, instrument: "inst_harp", intensity: 0.45, seed: 2024, targetPeakDb: -18,
+  });
+  const againSha = await sha256(engine.exportWav(again, { bitDepth: 24 }));
+  result.checks.deterministicAcrossRuns =
+    againSha === result.renders.music.sha256;
+
+  // ---- 6. WAV header sanity ------------------------------------------
+  const dv = new DataView(masterBytes.buffer);
+  const riff = String.fromCharCode(...masterBytes.slice(0, 4));
+  const wave = String.fromCharCode(...masterBytes.slice(8, 12));
+  const channels = dv.getUint16(22, true);
+  const rate = dv.getUint32(24, true);
+  const bits = dv.getUint16(34, true);
+  result.wav = { riff, wave, channels, rate, bits, bytes: masterBytes.length };
+  result.checks.wavHeaderValid =
+    riff === "RIFF" && wave === "WAVE" && channels === 2 && rate === 48000 && bits === 24;
+
+  result.ok = Object.values(result.checks).every(Boolean);
+  result.done = true;
+  say("RESULT_START");
+  say(JSON.stringify(result, null, 1));
+  say("RESULT_END");
+}
+
+run().catch((e) => {
+  say("RESULT_START");
+  say(JSON.stringify({ ok: false, error: String(e && e.stack || e) }, null, 1));
+  say("RESULT_END");
+});
+</script>
+</body>
+</html>

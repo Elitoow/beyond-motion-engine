@@ -1,0 +1,38 @@
+{
+  "version": "PME-Acting/0.1",
+  "title": "C sit_stand",
+  "seconds": 4,
+  "palette": "black-white",
+  "ground": 276,
+  "actors": [
+    {
+      "id": "person",
+      "x": 320,
+      "actions": [
+        {
+          "start": 0,
+          "end": 2.32,
+          "type": "sit"
+        },
+        {
+          "start": 2.32,
+          "end": 4,
+          "type": "idle"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "zoom": 1.4,
+    "centerX": 310,
+    "centerY": 225
+  },
+  "objects": [
+    {
+      "id": "chair",
+      "kind": "chair",
+      "x": 306,
+      "scale": 0.75
+    }
+  ]
+}

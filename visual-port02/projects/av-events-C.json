@@ -1,0 +1,185 @@
+{
+  "fps": 24,
+  "frames": 576,
+  "samplesPerFrame": 2000,
+  "status": "EDITORIAL_ONLY_NO_AUDIO",
+  "actionEvents": [
+    {
+      "frame": 0,
+      "sample": 0,
+      "actor": "apressado",
+      "action": "run",
+      "event": "action_start",
+      "target": null,
+      "source": "authorial action boundary"
+    },
+    {
+      "frame": 72,
+      "sample": 144000,
+      "actor": "calmo",
+      "action": "walk",
+      "event": "action_start",
+      "target": null,
+      "source": "authorial action boundary"
+    },
+    {
+      "frame": 96,
+      "sample": 192000,
+      "actor": "apressado",
+      "action": "push_resistant",
+      "event": "action_start",
+      "target": "grande",
+      "source": "authorial action boundary"
+    },
+    {
+      "frame": 157,
+      "sample": 314000,
+      "actor": "apressado",
+      "action": "push_resistant",
+      "event": "box_displacement_start",
+      "target": "grande",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    },
+    {
+      "frame": 200,
+      "sample": 400000,
+      "actor": "apressado",
+      "action": "push_resistant",
+      "event": "box_displacement_end",
+      "target": "grande",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    },
+    {
+      "frame": 336,
+      "sample": 672000,
+      "actor": "calmo",
+      "action": "lift_box",
+      "event": "action_start",
+      "target": "pequena",
+      "source": "authorial action boundary"
+    },
+    {
+      "frame": 418,
+      "sample": 836000,
+      "actor": "calmo",
+      "action": "lift_box",
+      "event": "grip_window_start",
+      "target": "pequena",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    },
+    {
+      "frame": 432,
+      "sample": 864000,
+      "actor": "apressado",
+      "action": "run",
+      "event": "action_start",
+      "target": null,
+      "source": "authorial action boundary"
+    },
+    {
+      "frame": 440,
+      "sample": 880000,
+      "actor": "calmo",
+      "action": "lift_box",
+      "event": "lift_start",
+      "target": "pequena",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    },
+    {
+      "frame": 504,
+      "sample": 1008000,
+      "actor": "calmo",
+      "action": "lift_box",
+      "event": "lift_end",
+      "target": "pequena",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    }
+  ],
+  "originalCutMarkers": [
+    {
+      "frame": 96,
+      "sample": 192000,
+      "event": "cut",
+      "source": "editorial timeline; not a sound cue"
+    },
+    {
+      "frame": 240,
+      "sample": 480000,
+      "event": "cut",
+      "source": "editorial timeline; not a sound cue"
+    },
+    {
+      "frame": 288,
+      "sample": 576000,
+      "event": "cut",
+      "source": "editorial timeline; not a sound cue"
+    },
+    {
+      "frame": 384,
+      "sample": 768000,
+      "event": "cut",
+      "source": "editorial timeline; not a sound cue"
+    }
+  ],
+  "cameraEvents": [
+    {
+      "frame": 0,
+      "sample": 0,
+      "mode": "hold",
+      "endExclusive": 96,
+      "intent": ""
+    },
+    {
+      "frame": 96,
+      "sample": 192000,
+      "mode": "move",
+      "endExclusive": 132,
+      "intent": "acompanhar esforço"
+    },
+    {
+      "frame": 132,
+      "sample": 264000,
+      "mode": "follow",
+      "endExclusive": 240,
+      "intent": "acompanhar dupla"
+    },
+    {
+      "frame": 240,
+      "sample": 480000,
+      "mode": "move",
+      "endExclusive": 276,
+      "intent": "revelar contraste"
+    },
+    {
+      "frame": 276,
+      "sample": 552000,
+      "mode": "hold",
+      "endExclusive": 288,
+      "intent": ""
+    },
+    {
+      "frame": 288,
+      "sample": 576000,
+      "mode": "cut",
+      "endExclusive": 384,
+      "intent": "mudança intencional de tomada e orientação"
+    },
+    {
+      "frame": 384,
+      "sample": 768000,
+      "mode": "move",
+      "endExclusive": 420,
+      "intent": "revelar desfecho"
+    },
+    {
+      "frame": 420,
+      "sample": 840000,
+      "mode": "hold",
+      "endExclusive": 576,
+      "intent": ""
+    }
+  ],
+  "sceneOrientationCutFrames": [
+    288
+  ]
+}

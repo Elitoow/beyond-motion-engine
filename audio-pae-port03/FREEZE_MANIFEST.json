@@ -1,0 +1,136 @@
+{
+ "status": "FROZEN",
+ "line": "PORT-03",
+ "frozenOn": "2026-12-11",
+ "acceptedAs": "technical candidate",
+ "tree": "D:\\PAVI_AUDIO_ENGINE_ART_A01_10",
+ "scope": {
+  "frozen": [
+   "runtime",
+   "SoundBank (manifest + samples as shipped)",
+   "deterministic ordering fix",
+   "PCM references",
+   "evidence",
+   "negative results",
+   "cache and fixed-ROOT failure documentation"
+  ],
+  "notPermittedWhileFrozen": [
+   "new features",
+   "new instruments",
+   "synthesis",
+   "DSP changes",
+   "new laboratories"
+  ]
+ },
+ "orderingCaveat": {
+  "rule": "midi -> audio.length -> note",
+  "resolves": "the duplicate-MIDI ties present in the current bank (inst_percussion: 35, 40, 41, 57 each twice)",
+  "doesNotClaim": "that this key is unique for every possible future bank. Two samples with the same midi and the same length would tie again. The rule is correct for this bank and must be re-checked, not assumed, when the bank changes.",
+  "preserves": "the reference choice: the shorter MIDI-40 candidate, 31618 samples"
+ },
+ "openItems": [
+  {
+   "id": "onset-anomaly",
+   "status": "open",
+   "note": "energy before the declared index, 9-34 ms, cause not established"
+  },
+  {
+   "id": "luma-level-match",
+   "status": "open",
+   "note": "B is 1.67 dB below A and C because of the peak ceiling"
+  },
+  {
+   "id": "true-peak",
+   "status": "open",
+   "note": "traffic_sign at +0.01 dBTP; -0.74 dB needed for the -1.0 margin"
+  }
+ ],
+ "preservedFailures": [
+  {
+   "id": "cache-stale-reference",
+   "what": "the .f32 reference dumps were read from a previous tree, so three rounds of real fixes reported identical numbers"
+  },
+  {
+   "id": "fixed-root",
+   "what": "parse_diagnose.py carried ROOT=D:\\...ART_A01_9 and kept reading the old tree's dump after being copied; the same class of defect previously fixed and reintroduced"
+  },
+  {
+   "id": "wrong-instrument-test",
+   "what": "the tie hypothesis was tested on inst_harp, which has no duplicate MIDIs, and declared falsified; the duplicates were in inst_percussion"
+  },
+  {
+   "id": "silent-instrument-skip",
+   "what": "renderMusic dropped notes for an instrument absent from the bank; the portable bank lacked inst_percussion and nothing said so"
+  }
+ ],
+ "posture": "support only: PORT-03 integration by Beta, independent qualification by Gemma. No new work begins without a new instruction.",
+ "files": {
+  "portable/pae.js": {
+   "sha256": "0a11dba2a7339942a50f0d1333a7f74d881323f51c91b0552b2b28643522b401",
+   "bytes": 11052
+  },
+  "portable/av.js": {
+   "sha256": "9bb88e40fb161bff4c704f6c4eb1434a7b1fe13d6d2a969c1ad54bc220d8d06a",
+   "bytes": 9472
+  },
+  "portable/port02.js": {
+   "sha256": "31d3f8e90c5554adba66688ce8d6ab86e450dea038fd16e0e94088c6bf343dff",
+   "bytes": 3680
+  },
+  "portable/examples.js": {
+   "sha256": "320080d9d823ebca5c3ed762fc1160ad02cf5619350aa30b082be80f9543c534",
+   "bytes": 4970
+  },
+  "tools/portable/patch_tiebreak.py": {
+   "sha256": "0e9a12e160523af7cc69b52813c0bb90f097e012dbed736033d57b2f62fb81cf",
+   "bytes": 4552
+  },
+  "portable/assets/manifest.json": {
+   "sha256": "f0b19efeca2b45be4b00b5c1647f3e4d4ff14010f3685bc3a41247bb563971e6",
+   "bytes": 12984
+  },
+  "portable/assets/foley/FoleyBank01.json": {
+   "sha256": "9f86bc947341578faf94c05fda46c5a160234249ac8726150eed9c7a73ef9464",
+   "bytes": 8957
+  },
+  "release/PME_PAE_PORT03_Integration.zip": {
+   "sha256": "b3380b462c7ed12d2c1905620a43b92596d3dd559a299073da37db591915bb69",
+   "bytes": 6431640
+  },
+  "docs/DIVERGENCE_RESOLVED.md": {
+   "sha256": "fa455450f985e7d0fca3fbc160300a1cf83b6e060c5f5c132540818f61d7d1d5",
+   "bytes": 5003
+  },
+  "docs/DIVERGENCE_INVESTIGATION.md": {
+   "sha256": "2355465dbbd499e0d40b6cdf43c759756a48977996cd5a890708cc2783d02458",
+   "bytes": 4474
+  },
+  "docs/PORT03_FINAL_QUALIFICATION.md": {
+   "sha256": "d2f5aa777c3ef5f2c48e65998bf5318f3d34477f87907343d626dc8290a4cb88",
+   "bytes": 5355
+  },
+  "docs/divergence.json": {
+   "sha256": "c65e4e370b2b23bceaecabc781ec2ffccd8c6d1f5c1575aaac96569740649d6d",
+   "bytes": 3470
+  },
+  "portable/reference/meta.json": {
+   "sha256": "32c443e0dcde956a5cabb957e5fcac86c92729dc824c305d5584410d5d393bdd",
+   "bytes": 1538
+  },
+  "tools/portable/fix_tool_roots.py": {
+   "sha256": "54c9d421f9854008a42a672050233d254d60fc388e787c52e26c770d7a507e64",
+   "bytes": 1940
+  },
+  "tools/portable/parse_diagnose.py": {
+   "sha256": "45d4b470c8d928577cd31f8fd9e088718c9d3ba51d06665e9f373aee5f929e2f",
+   "bytes": 2234
+  }
+ },
+ "trees": {
+  "portable/runtime": {
+   "files": 48,
+   "bytes": 391693,
+   "aggregateSha256": "e26dde93a87a48d39ed075c3d9e4602b3fd7082c70cceaaeabc55785efc6c14e"
+  }
+ }
+}

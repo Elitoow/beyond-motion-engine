@@ -1,0 +1,48 @@
+{
+  "version": "PME-Acting/0.1",
+  "title": "E push_resistant",
+  "seconds": 4,
+  "palette": "black-white",
+  "ground": 276,
+  "actors": [
+    {
+      "id": "person",
+      "x": 295,
+      "actions": [
+        {
+          "start": 0,
+          "end": 4,
+          "type": "push",
+          "target": "box"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "zoom": 1.4,
+    "centerX": 310,
+    "centerY": 225
+  },
+  "objects": [
+    {
+      "id": "box",
+      "kind": "box",
+      "x": 331,
+      "scale": 1.5,
+      "xKeys": [
+        [
+          0,
+          331
+        ],
+        [
+          1.68,
+          331
+        ],
+        [
+          2.88,
+          339
+        ]
+      ]
+    }
+  ]
+}

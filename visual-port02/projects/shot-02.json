@@ -1,0 +1,81 @@
+{
+  "version": "PME-Natural/0.2",
+  "title": "O tamanho do problema - I",
+  "seconds": 12,
+  "palette": "yellow-black",
+  "ground": 276,
+  "groundLine": true,
+  "actors": [
+    {
+      "id": "apressado",
+      "x": 110,
+      "face": 1,
+      "actions": [
+        {
+          "start": 0,
+          "end": 3.5,
+          "type": "run",
+          "to": 194
+        },
+        {
+          "start": 3.5,
+          "end": 4,
+          "type": "idle"
+        },
+        {
+          "start": 4,
+          "end": 10,
+          "type": "push_resistant",
+          "target": "grande"
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "type": "idle"
+        }
+      ]
+    },
+    {
+      "id": "calmo",
+      "x": 530,
+      "face": -1,
+      "actions": [
+        {
+          "start": 0,
+          "end": 3,
+          "type": "idle"
+        },
+        {
+          "start": 3,
+          "end": 8,
+          "type": "walk",
+          "to": 370
+        },
+        {
+          "start": 8,
+          "end": 12,
+          "type": "idle"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "grande",
+      "kind": "box",
+      "x": 230,
+      "scale": 1.5
+    },
+    {
+      "id": "pequena",
+      "kind": "box",
+      "x": 344,
+      "scale": 0.65
+    }
+  ],
+  "camera": {
+    "zoom": 1.4,
+    "centerX": 215,
+    "centerY": 222
+  }
+}

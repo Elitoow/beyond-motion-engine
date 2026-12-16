@@ -1,0 +1,12 @@
+# Limitações e decisões
+- A montagem A foi copiada do original; não foi re-renderizada integralmente. Cinco frames de A foram re-renderizados pelo adaptador e coincidiram exatamente com os hashes históricos.
+- B/C usam a mesma atuação original, incluindo pausas longas, a mudança de orientação instantânea aos 12s e limitações de expressão. A câmera não corrige esses problemas.
+- B elimina cortes de projeção, não o corte lógico entre duas cenas no frame 288. C mantém o corte de câmera nesse ponto.
+- Para manter a legibilidade, escolhi zooms inferiores a 1.4 e centros próximos do par; não é uma comparação isolada de easing com enquadramentos idênticos. O ensaio de 0.5/1/1.5/2 s mantém os mesmos pontos inicial e final.
+- Follow é horizontal, com envelope de entrada/saída e limite de amplitude. Não há detecção automática de composição, zoom adaptativo, acompanhamento vertical, colisão, giro 3D, motion blur ou câmera universal.
+- A medição de enquadramento usa envelopes conservadores dos comandos de geometria (sem rotação nesta cena), não segmentação de pixels. A linha do chão é excluída porque seu recorte é intencional.
+- As novas versões preservam o relógio e eventos de ação. Os cortes antigos continuam registrados separadamente. Não há faixa sonora nem integração PAE nova.
+- A prova de determinismo cobre amostragem em ordem aleatória, repetição de checkpoint, rejeição de adulteração e cinco frames originais. Não repetimos os 1152 frames completos em segunda partição.
+- Não há porte JavaScript nem integração com Beta, Alpha ou Gemma nesta fase. Nenhum estilo novo, P0.3 ou GENESIS-04.
+- A inspeção de keyframes é técnica e editorial, não aprovação artística humana.
+- Logs de processos Python incluem um aviso do ambiente de inicialização de um componente de planilhas alheio ao PME; os processos de render e testes terminaram com exit code 0.

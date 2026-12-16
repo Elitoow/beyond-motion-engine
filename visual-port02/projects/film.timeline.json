@@ -1,0 +1,81 @@
+{
+  "title": "O tamanho do problema",
+  "fps": 24,
+  "seconds": 24,
+  "frames": 576,
+  "audio": null,
+  "sampleRateFuture": 48000,
+  "shots": [
+    {
+      "id": "01",
+      "project": "shot-01.json",
+      "globalStart": 0,
+      "globalEndExclusive": 96,
+      "localStart": 0,
+      "localEndExclusive": 96,
+      "camera": {
+        "zoom": 1,
+        "centerX": 320,
+        "centerY": 213
+      }
+    },
+    {
+      "id": "02",
+      "project": "shot-02.json",
+      "globalStart": 96,
+      "globalEndExclusive": 240,
+      "localStart": 96,
+      "localEndExclusive": 240,
+      "camera": {
+        "zoom": 1.4,
+        "centerX": 215,
+        "centerY": 222
+      }
+    },
+    {
+      "id": "03",
+      "project": "shot-03.json",
+      "globalStart": 240,
+      "globalEndExclusive": 288,
+      "localStart": 240,
+      "localEndExclusive": 288,
+      "camera": {
+        "zoom": 1,
+        "centerX": 320,
+        "centerY": 213
+      }
+    },
+    {
+      "id": "04",
+      "project": "shot-04.json",
+      "globalStart": 288,
+      "globalEndExclusive": 384,
+      "localStart": 0,
+      "localEndExclusive": 96,
+      "camera": {
+        "zoom": 1.4,
+        "centerX": 350,
+        "centerY": 222
+      }
+    },
+    {
+      "id": "05",
+      "project": "shot-05.json",
+      "globalStart": 384,
+      "globalEndExclusive": 576,
+      "localStart": 96,
+      "localEndExclusive": 288,
+      "camera": {
+        "zoom": 1,
+        "centerX": 320,
+        "centerY": 213
+      }
+    }
+  ],
+  "continuity": [
+    {
+      "frame": 288,
+      "description": "Corte: personagem apressado muda orientação; posições persistem; caixa grande deslocada 8 px pelo operador push_resistant."
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "version": "PME-Portable/0.1",
+  "title": "O tamanho do problema",
+  "fps": 24,
+  "frames": 576,
+  "scenes": {
+    "partI": {
+      "version": "PME-Natural/0.2",
+      "title": "O tamanho do problema - I",
+      "seconds": 12,
+      "palette": "yellow-black",
+      "ground": 276,
+      "groundLine": true,
+      "actors": [
+        {
+          "id": "apressado",
+          "x": 110,
+          "face": 1,
+          "actions": [
+            {
+              "start": 0,
+              "end": 3.5,
+              "type": "run",
+              "to": 194
+            },
+            {
+              "start": 3.5,
+              "end": 4,
+              "type": "idle"
+            },
+            {
+              "start": 4,
+              "end": 10,
+              "type": "push_resistant",
+              "target": "grande"
+            },
+            {
+              "start": 10,
+              "end": 12,
+              "type": "idle"
+            }
+          ]
+        },
+        {
+          "id": "calmo",
+          "x": 530,
+          "face": -1,
+          "actions": [
+            {
+              "start": 0,
+              "end": 3,
+              "type": "idle"
+            },
+            {
+              "start": 3,
+              "end": 8,
+              "type": "walk",
+              "to": 370
+            },
+            {
+              "start": 8,
+              "end": 12,
+              "type": "idle"
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "id": "grande",
+          "kind": "box",
+          "x": 230,
+          "scale": 1.5
+        },
+        {
+          "id": "pequena",
+          "kind": "box",
+          "x": 344,
+          "scale": 0.65
+        }
+      ]
+    },
+    "partII": {
+      "version": "PME-Natural/0.2",
+      "title": "O tamanho do problema - II",
+      "seconds": 12,
+      "palette": "yellow-black",
+      "ground": 276,
+      "groundLine": true,
+      "actors": [
+        {
+          "id": "apressado",
+          "x": 194,
+          "face": -1,
+          "actions": [
+            {
+              "start": 0,
+              "end": 6,
+              "type": "idle"
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "type": "run",
+              "to": 70
+            },
+            {
+              "start": 10,
+              "end": 12,
+              "type": "idle"
+            }
+          ]
+        },
+        {
+          "id": "calmo",
+          "x": 370,
+          "face": -1,
+          "actions": [
+            {
+              "start": 0,
+              "end": 2,
+              "type": "idle"
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "type": "lift_box",
+              "target": "pequena"
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "id": "grande",
+          "kind": "box",
+          "x": 238,
+          "scale": 1.5
+        },
+        {
+          "id": "pequena",
+          "kind": "box",
+          "x": 344,
+          "scale": 0.65
+        }
+      ]
+    }
+  },
+  "shots": [
+    {
+      "id": "shot01",
+      "scene": "partI",
+      "start": 0,
+      "end": 96,
+      "localStart": 0
+    },
+    {
+      "id": "shot02",
+      "scene": "partI",
+      "start": 96,
+      "end": 240,
+      "localStart": 96
+    },
+    {
+      "id": "shot03",
+      "scene": "partI",
+      "start": 240,
+      "end": 288,
+      "localStart": 240
+    },
+    {
+      "id": "shot04",
+      "scene": "partII",
+      "start": 288,
+      "end": 384,
+      "localStart": 0
+    },
+    {
+      "id": "shot05",
+      "scene": "partII",
+      "start": 384,
+      "end": 576,
+      "localStart": 96
+    }
+  ],
+  "camera": {
+    "version": "PME-Camera/0.1",
+    "fps": 24,
+    "frames": 576,
+    "title": "C",
+    "segments": [
+      {
+        "start": 0,
+        "end": 96,
+        "mode": "hold",
+        "camera": {
+          "zoom": 1,
+          "centerX": 320,
+          "centerY": 213
+        }
+      },
+      {
+        "start": 96,
+        "end": 132,
+        "mode": "move",
+        "camera": {
+          "zoom": 1,
+          "centerX": 320,
+          "centerY": 213
+        },
+        "to": {
+          "zoom": 1.12,
+          "centerX": 310,
+          "centerY": 215
+        },
+        "easing": "smootherstep",
+        "intent": "acompanhar esforço"
+      },
+      {
+        "start": 132,
+        "end": 240,
+        "mode": "follow",
+        "camera": {
+          "zoom": 1.12,
+          "centerX": 310,
+          "centerY": 215
+        },
+        "targets": [
+          "apressado",
+          "calmo"
+        ],
+        "offsetX": 0,
+        "maxOffset": 25,
+        "blendFrames": 24,
+        "intent": "acompanhar dupla"
+      },
+      {
+        "start": 240,
+        "end": 276,
+        "mode": "move",
+        "camera": {
+          "zoom": 1.12,
+          "centerX": 310,
+          "centerY": 215
+        },
+        "to": {
+          "zoom": 1,
+          "centerX": 320,
+          "centerY": 213
+        },
+        "easing": "smoothstep",
+        "intent": "revelar contraste"
+      },
+      {
+        "start": 276,
+        "end": 288,
+        "mode": "hold",
+        "camera": {
+          "zoom": 1,
+          "centerX": 320,
+          "centerY": 213
+        }
+      },
+      {
+        "start": 288,
+        "end": 384,
+        "mode": "cut",
+        "camera": {
+          "zoom": 1.18,
+          "centerX": 300,
+          "centerY": 217
+        },
+        "intent": "mudança intencional de tomada e orientação"
+      },
+      {
+        "start": 384,
+        "end": 420,
+        "mode": "move",
+        "camera": {
+          "zoom": 1.18,
+          "centerX": 300,
+          "centerY": 217
+        },
+        "to": {
+          "zoom": 1,
+          "centerX": 320,
+          "centerY": 213
+        },
+        "easing": "smootherstep",
+        "intent": "revelar desfecho"
+      },
+      {
+        "start": 420,
+        "end": 576,
+        "mode": "hold",
+        "camera": {
+          "zoom": 1,
+          "centerX": 320,
+          "centerY": 213
+        }
+      }
+    ]
+  },
+  "editorialEvents": [
+    {
+      "frame": 157,
+      "actor": "apressado",
+      "action": "push_resistant",
+      "event": "box_displacement_start",
+      "target": "grande",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    },
+    {
+      "frame": 200,
+      "actor": "apressado",
+      "action": "push_resistant",
+      "event": "box_displacement_end",
+      "target": "grande",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    },
+    {
+      "frame": 418,
+      "actor": "calmo",
+      "action": "lift_box",
+      "event": "grip_window_start",
+      "target": "pequena",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    },
+    {
+      "frame": 440,
+      "actor": "calmo",
+      "action": "lift_box",
+      "event": "lift_start",
+      "target": "pequena",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    },
+    {
+      "frame": 504,
+      "actor": "calmo",
+      "action": "lift_box",
+      "event": "lift_end",
+      "target": "pequena",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    }
+  ]
+}

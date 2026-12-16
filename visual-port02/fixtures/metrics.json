@@ -1,0 +1,312 @@
+{
+  "A": {
+    "old": {
+      "hand": {
+        "maxStep": 14.901875050845973,
+        "maxSecondDiff": 12.841269321330604,
+        "medianStep": 1.2350287800868096,
+        "frameMaxStep": 48,
+        "frame46Step": 4.207219389898599,
+        "frame48Step": 14.901875050845973
+      },
+      "elbow": {
+        "maxStep": 7.749562541958015,
+        "maxSecondDiff": 6.562418506893358,
+        "medianStep": 0.6960254762333326,
+        "frameMaxStep": 48,
+        "frame46Step": 2.4787013613475577,
+        "frame48Step": 7.749562541958015
+      },
+      "frame69HandSeparation": 14.295768160404617,
+      "minHandSeparation": 0.8767103703943544,
+      "handSeparationUnder2": 1,
+      "supportPairs": 121,
+      "maxSupportSlip": 0.0,
+      "elbowLegCorrelation": -0.8974834848848191,
+      "frame48HandRelativeShoulder": [
+        4.444283048415173,
+        -14.176204791460123
+      ]
+    },
+    "new": {
+      "hand": {
+        "maxStep": 5.2013428943383495,
+        "maxSecondDiff": 2.2436695376612046,
+        "medianStep": 1.287850151973622,
+        "frameMaxStep": 35,
+        "frame46Step": 2.444507192600798,
+        "frame48Step": 4.783041184299554
+      },
+      "elbow": {
+        "maxStep": 2.477050058823335,
+        "maxSecondDiff": 1.0519751282569112,
+        "medianStep": 0.6756579009511645,
+        "frameMaxStep": 35,
+        "frame46Step": 1.1479789634373008,
+        "frame48Step": 2.2356387137663596
+      },
+      "frame69HandSeparation": 25.728313896509405,
+      "minHandSeparation": 0.6775352410374937,
+      "handSeparationUnder2": 1,
+      "supportPairs": 121,
+      "maxSupportSlip": 0.0,
+      "elbowLegCorrelation": -0.8587541643970787,
+      "frame48HandRelativeShoulder": [
+        8.01251915483067,
+        -4.46311401445962
+      ],
+      "activeFlexionDegrees": [
+        13.081828795579272,
+        20.918171204420887
+      ]
+    }
+  },
+  "B": {
+    "old": {
+      "hand": {
+        "maxStep": 14.138589101303415,
+        "maxSecondDiff": 8.199136229928937,
+        "medianStep": 2.5568211697892385,
+        "frameMaxStep": 46,
+        "frame46Step": 14.138589101303415,
+        "frame48Step": 4.099568114964469
+      },
+      "elbow": {
+        "maxStep": 15.084300089890203,
+        "maxSecondDiff": 9.576632420201348,
+        "medianStep": 1.7605096009236865,
+        "frameMaxStep": 46,
+        "frame46Step": 15.084300089890203,
+        "frame48Step": 4.788316210100714
+      },
+      "frame69HandSeparation": 0.016849938568839207,
+      "minHandSeparation": 0.016849938568839207,
+      "handSeparationUnder2": 6,
+      "supportPairs": 108,
+      "maxSupportSlip": 0.0,
+      "elbowLegCorrelation": -0.13037896844740043,
+      "frame48HandRelativeShoulder": [
+        32.75016979260948,
+        -8.750169792609483
+      ]
+    },
+    "new": {
+      "hand": {
+        "maxStep": 5.924691708348781,
+        "maxSecondDiff": 2.608723713779532,
+        "medianStep": 1.8041040020441832,
+        "frameMaxStep": 33,
+        "frame46Step": 0.993926520827847,
+        "frame48Step": 3.709426044250764
+      },
+      "elbow": {
+        "maxStep": 4.7741332542407,
+        "maxSecondDiff": 1.6530192620805508,
+        "medianStep": 1.1713830947857462,
+        "frameMaxStep": 76,
+        "frame46Step": 0.6187026622911588,
+        "frame48Step": 2.1612794364361103
+      },
+      "frame69HandSeparation": 27.69627591624015,
+      "minHandSeparation": 0.6278097127418498,
+      "handSeparationUnder2": 2,
+      "supportPairs": 108,
+      "maxSupportSlip": 0.0,
+      "elbowLegCorrelation": -0.7607071812053551,
+      "frame48HandRelativeShoulder": [
+        6.205527934726604,
+        -3.5053945634666093
+      ],
+      "activeFlexionDegrees": [
+        71.13764318187233,
+        80.86235681812768
+      ]
+    }
+  },
+  "A-left": {
+    "old": {
+      "hand": {
+        "maxStep": 14.901875050845973,
+        "maxSecondDiff": 12.841269321330604,
+        "medianStep": 1.2350287800868096,
+        "frameMaxStep": 48,
+        "frame46Step": 4.207219389898599,
+        "frame48Step": 14.901875050845973
+      },
+      "elbow": {
+        "maxStep": 7.749562541958015,
+        "maxSecondDiff": 6.562418506893358,
+        "medianStep": 0.6960254762333326,
+        "frameMaxStep": 48,
+        "frame46Step": 2.4787013613475577,
+        "frame48Step": 7.749562541958015
+      },
+      "frame69HandSeparation": 14.295768160404588,
+      "minHandSeparation": 0.8767103703942998,
+      "handSeparationUnder2": 1,
+      "supportPairs": 121,
+      "maxSupportSlip": 0.0,
+      "elbowLegCorrelation": -0.897483484884819,
+      "frame48HandRelativeShoulder": [
+        4.444283048415173,
+        -14.176204791460123
+      ]
+    },
+    "new": {
+      "hand": {
+        "maxStep": 5.2013428943383495,
+        "maxSecondDiff": 2.2436695376612046,
+        "medianStep": 1.287850151973622,
+        "frameMaxStep": 35,
+        "frame46Step": 2.444507192600798,
+        "frame48Step": 4.783041184299554
+      },
+      "elbow": {
+        "maxStep": 2.477050058823335,
+        "maxSecondDiff": 1.0519751282569112,
+        "medianStep": 0.6756579009511645,
+        "frameMaxStep": 35,
+        "frame46Step": 1.1479789634373008,
+        "frame48Step": 2.2356387137663596
+      },
+      "frame69HandSeparation": 25.728313896509434,
+      "minHandSeparation": 0.6775352410374912,
+      "handSeparationUnder2": 1,
+      "supportPairs": 121,
+      "maxSupportSlip": 0.0,
+      "elbowLegCorrelation": -0.8587541643970785,
+      "frame48HandRelativeShoulder": [
+        8.01251915483067,
+        -4.46311401445962
+      ],
+      "activeFlexionDegrees": [
+        13.081828795579272,
+        20.918171204420887
+      ]
+    }
+  },
+  "B-left": {
+    "old": {
+      "hand": {
+        "maxStep": 14.138589101303415,
+        "maxSecondDiff": 8.199136229928937,
+        "medianStep": 2.5568211697892385,
+        "frameMaxStep": 46,
+        "frame46Step": 14.138589101303415,
+        "frame48Step": 4.099568114964469
+      },
+      "elbow": {
+        "maxStep": 15.084300089890203,
+        "maxSecondDiff": 9.576632420201348,
+        "medianStep": 1.7605096009236865,
+        "frameMaxStep": 46,
+        "frame46Step": 15.084300089890203,
+        "frame48Step": 4.788316210100714
+      },
+      "frame69HandSeparation": 0.01684993856886763,
+      "minHandSeparation": 0.016849938568839207,
+      "handSeparationUnder2": 6,
+      "supportPairs": 108,
+      "maxSupportSlip": 0.0,
+      "elbowLegCorrelation": -0.13037896844740085,
+      "frame48HandRelativeShoulder": [
+        32.75016979260948,
+        -8.750169792609483
+      ]
+    },
+    "new": {
+      "hand": {
+        "maxStep": 5.924691708348781,
+        "maxSecondDiff": 2.608723713779476,
+        "medianStep": 1.8041040020441832,
+        "frameMaxStep": 33,
+        "frame46Step": 0.993926520827847,
+        "frame48Step": 3.709426044250764
+      },
+      "elbow": {
+        "maxStep": 4.7741332542407,
+        "maxSecondDiff": 1.6530192620805226,
+        "medianStep": 1.1713830947857462,
+        "frameMaxStep": 76,
+        "frame46Step": 0.6187026622911588,
+        "frame48Step": 2.1612794364361103
+      },
+      "frame69HandSeparation": 27.696275916240122,
+      "minHandSeparation": 0.6278097127418526,
+      "handSeparationUnder2": 2,
+      "supportPairs": 108,
+      "maxSupportSlip": 0.0,
+      "elbowLegCorrelation": -0.7607071812053552,
+      "frame48HandRelativeShoulder": [
+        6.205527934726604,
+        -3.5053945634666093
+      ],
+      "activeFlexionDegrees": [
+        71.13764318187233,
+        80.86235681812768
+      ]
+    }
+  },
+  "transition": {
+    "old": {
+      "hand": {
+        "maxStep": 15.320346318491865,
+        "maxSecondDiff": 11.413606133257698,
+        "medianStep": 1.9206497097470965,
+        "frameMaxStep": 54,
+        "frame46Step": 4.044848952591039,
+        "frame48Step": 10.24386503513399
+      },
+      "elbow": {
+        "maxStep": 11.374098815313232,
+        "maxSecondDiff": 6.639686236521018,
+        "medianStep": 0.9728269383539512,
+        "frameMaxStep": 141,
+        "frame46Step": 1.9463827931732784,
+        "frame48Step": 4.912800338303325
+      },
+      "frame69HandSeparation": 19.37097532778371,
+      "minHandSeparation": 0.8358888599726697,
+      "handSeparationUnder2": 5,
+      "supportPairs": 241,
+      "maxSupportSlip": 0.0,
+      "elbowLegCorrelation": -0.28963344906059235,
+      "frame48HandRelativeShoulder": [
+        4.156396369827405,
+        -6.378027173097934
+      ]
+    },
+    "new": {
+      "hand": {
+        "maxStep": 6.013510375530144,
+        "maxSecondDiff": 2.574355113314411,
+        "medianStep": 1.4016206231940485,
+        "frameMaxStep": 125,
+        "frame46Step": 0.6894844660882975,
+        "frame48Step": 4.156540714237722
+      },
+      "elbow": {
+        "maxStep": 4.653126891124126,
+        "maxSecondDiff": 1.559708866064893,
+        "medianStep": 0.8468280679249746,
+        "frameMaxStep": 166,
+        "frame46Step": 0.35682623356826493,
+        "frame48Step": 1.964549875356658
+      },
+      "frame69HandSeparation": 25.590454922613752,
+      "minHandSeparation": 0.6795394795982048,
+      "handSeparationUnder2": 4,
+      "supportPairs": 241,
+      "maxSupportSlip": 0.0,
+      "elbowLegCorrelation": -0.8353510549072097,
+      "frame48HandRelativeShoulder": [
+        6.320207653484147,
+        -2.8547879147316166
+      ],
+      "activeFlexionDegrees": [
+        13.11501063668038,
+        80.92288906424729
+      ]
+    }
+  }
+}

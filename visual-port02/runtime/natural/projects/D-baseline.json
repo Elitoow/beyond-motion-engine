@@ -1,0 +1,41 @@
+{
+  "version": "PME-Acting/0.1",
+  "title": "D lift_box",
+  "seconds": 4,
+  "palette": "black-white",
+  "ground": 276,
+  "actors": [
+    {
+      "id": "person",
+      "x": 295,
+      "actions": [
+        {
+          "start": 0,
+          "end": 4,
+          "type": "carry",
+          "target": "box"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "zoom": 1.4,
+    "centerX": 310,
+    "centerY": 225
+  },
+  "objects": [
+    {
+      "id": "box",
+      "kind": "box",
+      "x": 321,
+      "scale": 0.65,
+      "attach": [
+        {
+          "actor": "person",
+          "start": 1.28,
+          "end": 3.28
+        }
+      ]
+    }
+  ]
+}

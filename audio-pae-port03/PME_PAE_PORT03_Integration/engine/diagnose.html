@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>PAE — diagnóstico de divergência</title></head>
+<body>
+<pre id="result">running…</pre>
+<script>
+(function () {
+  const out = document.getElementById("result");
+  const fail = (w, d) => { out.textContent = "RESULT_START\n" + JSON.stringify(
+    { ok: false, stage: w, error: String(d) }, null, 1) + "\nRESULT_END"; };
+  window.addEventListener("error", (e) => fail("window.error",
+    (e.message || "") + " @ " + (e.filename || "") + ":" + (e.lineno || "")), true);
+  window.addEventListener("unhandledrejection", (e) =>
+    fail("unhandledrejection", (e.reason && (e.reason.stack || e.reason.message)) || e.reason));
+})();
+</script>
+<script type="module">
+/**
+ * Quantify the Node/browser difference. No presumptions.
+ *
+ * ART-A01.5-B reported "same length, different hash" on the 24 s sequence and guessed at
+ * floating point. A guess is not a measurement. This fetches the Node render as raw
+ * float32 and produces, per stem:
+ *
+ *   differing samples, and what percentage of the stem that is
+ *   the first divergent index
+ *   maximum absolute error
+ *   RMSE
+ *   peak and gated difference
+ *   whether the browser is deterministic against itself
+ *
+ * Stages are separated (music, effects, master) so the answer says WHERE, not just that.
+ */
+import { createEngine, measure } from "./pae.js";
+import { renderSequence } from "./av.js";
+import { MEETING, TAMANHO_DO_PROBLEMA_C } from "./examples.js";
+
+const out = document.getElementById("result");
+const lines = [];
+const say = (...a) => { lines.push(a.join(" ")); out.textContent = lines.join("\n"); };
+
+async function fetchF32(name, samples, channels) {
+  const r = await fetch(`./reference/${name}.f32`);
+  if (!r.ok) throw new Error(`fetch ${name}.f32: ${r.status}`);
+  const buf = await r.arrayBuffer();
+  const f = new Float32Array(buf);
+  if (f.length !== samples * channels) {
+    throw new Error(`${name}: ${f.length} floats, expected ${samples * channels}`);
+  }
+  return f;
+}
+
+function compare(a, b, channels, samples) {
+  let differing = 0;
+  let first = -1;
+  let maxAbs = 0;
+  let sumSq = 0;
+  for (let c = 0; c < channels; c++) {
+    for (let i = 0; i < samples; i++) {
+      const k = c * samples + i;
+      const d = Math.abs(a[k] - b[k]);
+      if (d > 0) {
+        differing++;
+        if (first < 0) first = k;
+      }
+      if (d > maxAbs) maxAbs = d;
+      sumSq += d * d;
+    }
+  }
+  return {
+    differing,
+    percent: Number((100 * differing / (samples * channels)).toFixed(6)),
+    firstDivergentIndex: first,
+    firstDivergentFrame: first < 0 ? null : Math.floor((first % samples) / 2000),
+    maxAbsError: maxAbs,
+    rmse: Math.sqrt(sumSq / (samples * channels)),
+  };
+}
+
+function toPlanar(buf) {
+  const n = buf.length;
+  const out = new Float32Array(n * buf.numberOfChannels);
+  for (let c = 0; c < buf.numberOfChannels; c++) {
+    const ch = buf.channels[c];
+    for (let i = 0; i < n; i++) out[c * n + i] = ch[i];
+  }
+  return out;
+}
+
+async function run() {
+  const engine = await createEngine({ assetsUrl: "./assets" });
+  const meta = await (await fetch("./reference/meta.json")).json();
+
+  const result = { ok: true, env: {
+    userAgent: navigator.userAgent, sampleRate: engine.sampleRate,
+    nodeRuntime: meta.runtime,
+  }, inventory: {}, stems: {}, determinism: {} };
+
+  // What each environment actually holds. The divergence begins at the first percussion
+  // note, so the inventory is the first thing that has to be known rather than assumed.
+  for (const id of ["inst_harp", "inst_percussion"]) {
+    let n = null, lens = [];
+    try {
+      const s = engine.bank.instrumentSounds(id, engine.sampleRate);
+      n = s.length;
+      lens = s.map((x) => x.audio.length);
+    } catch (e) { n = `error: ${e.message}`; }
+    result.inventory[id] = { present: engine.bank.has(id), samples: n, lengths: lens };
+  }
+  result.inventoryManifest = (engine.manifest.instruments ?? []).map(
+    (i) => `${i.id}:${(i.samples ?? []).length}`);
+
+  for (const [key, def] of [["meeting", MEETING], ["tamanho", TAMANHO_DO_PROBLEMA_C]]) {
+    const seq = renderSequence(engine, def);
+    const stems = { music: seq.stems.music, effects: seq.stems.effects, master: seq.master };
+
+    for (const [stemName, buf] of Object.entries(stems)) {
+      const name = `${key}_${stemName}`;
+      const ref = await fetchF32(name, buf.length, buf.numberOfChannels);
+      const here = toPlanar(buf);
+      const cmp = compare(ref, here, buf.numberOfChannels, buf.length);
+      const mine = measure(buf);
+      const node = meta.stems[name];
+
+      result.stems[name] = {
+        samples: buf.length,
+        channels: buf.numberOfChannels,
+        ...cmp,
+        peakDb: { browser: Number(mine.peakDb.toFixed(4)), node: node.peakDb,
+                  delta: Number((mine.peakDb - node.peakDb).toFixed(6)) },
+        gatedDb: { browser: Number(mine.gatedDb.toFixed(4)), node: node.gatedDb,
+                   delta: Number((mine.gatedDb - node.gatedDb).toFixed(6)) },
+        identical: cmp.differing === 0,
+      };
+    }
+
+    // Determinism within this environment: a second render must equal the first.
+    const again = renderSequence(engine, def);
+    const d1 = compare(toPlanar(seq.master), toPlanar(again.master),
+                       seq.master.numberOfChannels, seq.master.length);
+    result.determinism[key] = {
+      identical: d1.differing === 0, differing: d1.differing,
+      maxAbsError: d1.maxAbsError,
+    };
+  }
+
+  result.ok = Object.values(result.determinism).every((d) => d.identical);
+  say("RESULT_START");
+  say(JSON.stringify(result, null, 1));
+  say("RESULT_END");
+}
+
+run().catch((e) => {
+  say("RESULT_START");
+  say(JSON.stringify({ ok: false, error: String((e && e.stack) || e) }, null, 1));
+  say("RESULT_END");
+});
+</script>
+</body>
+</html>

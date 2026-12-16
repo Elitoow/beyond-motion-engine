@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PME-Camera/0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "fps",
+    "frames",
+    "segments"
+  ],
+  "properties": {
+    "version": {
+      "const": "PME-Camera/0.1"
+    },
+    "fps": {
+      "const": 24
+    },
+    "frames": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {},
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "camera": {
+                "$ref": "#/$defs/camera"
+              },
+              "intent": {},
+              "mode": {
+                "const": "hold"
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "mode",
+              "camera"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "camera": {
+                "$ref": "#/$defs/camera"
+              },
+              "intent": {},
+              "mode": {
+                "const": "cut"
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "mode",
+              "camera"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "camera": {
+                "$ref": "#/$defs/camera"
+              },
+              "intent": {},
+              "mode": {
+                "const": "move"
+              },
+              "to": {
+                "$ref": "#/$defs/camera"
+              },
+              "easing": {
+                "enum": [
+                  "linear",
+                  "smoothstep",
+                  "smootherstep"
+                ]
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "mode",
+              "camera",
+              "to"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "camera": {
+                "$ref": "#/$defs/camera"
+              },
+              "intent": {},
+              "mode": {
+                "const": "follow"
+              },
+              "targets": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "offsetX": {
+                "type": "number"
+              },
+              "maxOffset": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "blendFrames": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "mode",
+              "camera",
+              "targets"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zoom": {
+          "type": "number",
+          "minimum": 0.75,
+          "maximum": 1.4
+        },
+        "centerX": {
+          "type": "number",
+          "minimum": 160,
+          "maximum": 480
+        },
+        "centerY": {
+          "type": "number",
+          "minimum": 100,
+          "maximum": 260
+        }
+      },
+      "required": [
+        "zoom",
+        "centerX",
+        "centerY"
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "file": "PME_TRAFFIC_SIGN_P0.2.1_Runtime.zip",
+    "bytes": 767423,
+    "sha256": "0170eb1680640eb5959b197c7b1016c290a764883a3e5bef30be6420c3247814",
+    "CRC": "PASS",
+    "manifests": {
+      "P021_SHA256SUMS.txt": 356
+    }
+  },
+  {
+    "file": "PME_TRAFFIC_SIGN_P0.2.1_Portable.zip",
+    "bytes": 53325,
+    "sha256": "c710724f94e12e1dc3513e2a911cc23442a87e588a3d58d895e6be030ff7447a",
+    "CRC": "PASS",
+    "manifests": {
+      "SHA256SUMS.txt": 23,
+      "P021_SHA256SUMS.txt": 38
+    }
+  },
+  {
+    "file": "PME_TRAFFIC_SIGN_P0.2.1_RELEASE.json",
+    "bytes": 4341,
+    "sha256": "bc467d3a3882c9b5d848117e288fcc0e1a3d18a08a553d421f588d50c44f4eb1"
+  },
+  {
+    "file": "PME_ART041_Cinematic_Runtime.zip",
+    "bytes": 78668,
+    "sha256": "702a066c0f0fcfbfb37ef6e812c144a9a654937f5df6e23d4ee1e463d0fab3d2",
+    "CRC": "PASS",
+    "manifests": {
+      "ART041_SHA256SUMS.txt": 67
+    }
+  },
+  {
+    "file": "PME_ART041_Cinematic_Evidence.zip",
+    "bytes": 4150002,
+    "sha256": "87e3b88dab532738f45b18bdd35ab466719267ef39b962d195be5e65460bedba",
+    "CRC": "PASS",
+    "manifests": {
+      "ART041_SHA256SUMS.txt": 157
+    }
+  },
+  {
+    "file": "PME_ART041_RELEASE.json",
+    "bytes": 1696,
+    "sha256": "0e37cdec487cd8a0e50e69e5ff6a03c97fdf986a66fef75734e50c4d6dff7dce"
+  },
+  {
+    "file": "PME_ART04_Narrative_Motion.zip",
+    "bytes": 1538631,
+    "sha256": "a8603df90fa5b45a006c054b2e488216f7e51c2f18308ebe755e8f5540354021",
+    "CRC": "PASS",
+    "manifests": {
+      "SHA256SUMS.txt": 116
+    }
+  }
+]

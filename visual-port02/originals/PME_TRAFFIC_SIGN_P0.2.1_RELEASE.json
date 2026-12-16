@@ -1,0 +1,148 @@
+{
+  "version": "Traffic Sign P0.2.1",
+  "status": "experimental candidate awaiting artistic approval",
+  "qualification": {
+    "state": "CANDIDATE_AWAITING_HUMAN_APPROVAL",
+    "newChecks": 62,
+    "cleanPortableChecks": 62,
+    "historicalNaturalChecks": 45,
+    "historicalActingChecks": 30,
+    "originals": {
+      "Runtime": {
+        "files": 342,
+        "sha256": "036dfef6cf0e2f6380c24e7749c55f2b2ca79810dcdd1c873b559b6e3c65f520",
+        "bytes": 737409
+      },
+      "Portable": {
+        "files": 24,
+        "sha256": "41a4185ab5fa7d0d920e1853af03a93ba06f37cd6ac1929017a3fe72f184cc06",
+        "bytes": 38111
+      }
+    },
+    "renderedFrames": {
+      "A": {
+        "old": 96,
+        "new": 96
+      },
+      "A-left": {
+        "old": 96,
+        "new": 96
+      },
+      "B": {
+        "old": 96,
+        "new": 96
+      },
+      "B-left": {
+        "old": 96,
+        "new": 96
+      },
+      "transition": {
+        "old": 192,
+        "new": 192
+      }
+    },
+    "mp4": {
+      "A-comparativo.mp4": {
+        "width": 960,
+        "height": 400,
+        "r_frame_rate": "24/1",
+        "duration": "4.000000",
+        "nb_read_frames": "96",
+        "sha256": "54da091022c53c5340a09b1d279c03324cec3c17284386a9a45f846b90d55200"
+      },
+      "A-diagnostico.mp4": {
+        "width": 960,
+        "height": 400,
+        "r_frame_rate": "24/1",
+        "duration": "4.000000",
+        "nb_read_frames": "96",
+        "sha256": "66ed1a5bb7308aea34fd70304f354f943f17d6472eb3579d32ee3f253adeced5"
+      },
+      "A-left-comparativo.mp4": {
+        "width": 960,
+        "height": 400,
+        "r_frame_rate": "24/1",
+        "duration": "4.000000",
+        "nb_read_frames": "96",
+        "sha256": "b8327ea3cba470848d309c1a6286cc5ed527abc1f1f15f47d690d7cbf860b409"
+      },
+      "A-left-diagnostico.mp4": {
+        "width": 960,
+        "height": 400,
+        "r_frame_rate": "24/1",
+        "duration": "4.000000",
+        "nb_read_frames": "96",
+        "sha256": "6bdab107cdece8e51a6155aa6784dce8c8364935ce86764c856f865034e522b2"
+      },
+      "B-comparativo.mp4": {
+        "width": 960,
+        "height": 400,
+        "r_frame_rate": "24/1",
+        "duration": "4.000000",
+        "nb_read_frames": "96",
+        "sha256": "e916c015ce1efd93f90c8d6195043290da100ac9b7d5c9b28ca2d2fb402dc595"
+      },
+      "B-diagnostico.mp4": {
+        "width": 960,
+        "height": 400,
+        "r_frame_rate": "24/1",
+        "duration": "4.000000",
+        "nb_read_frames": "96",
+        "sha256": "5bd078847bf23414a964f3a6444a098b134f5694a1bb9ef16f8a0f24e981d613"
+      },
+      "B-left-comparativo.mp4": {
+        "width": 960,
+        "height": 400,
+        "r_frame_rate": "24/1",
+        "duration": "4.000000",
+        "nb_read_frames": "96",
+        "sha256": "c3ebb66ac4fc3d083ec1880cbfa30b5c3e9e731ad48aa1b86b99aa03dcdafc2d"
+      },
+      "B-left-diagnostico.mp4": {
+        "width": 960,
+        "height": 400,
+        "r_frame_rate": "24/1",
+        "duration": "4.000000",
+        "nb_read_frames": "96",
+        "sha256": "2473537b9cb1e86d672111d421fb2b36222be70c5c9c7f8c958ac88da9605b57"
+      },
+      "transition-comparativo.mp4": {
+        "width": 960,
+        "height": 400,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_read_frames": "192",
+        "sha256": "bff00d8322fcb755585873c4e80f00dca060b95429f923990bda1bcd35666182"
+      }
+    },
+    "blocked": [
+      "Beta PORT01.2 raw transfer",
+      "Gemma QA raw transfer"
+    ],
+    "notTested": [
+      "independent P0.2.1 visual/artistic approval",
+      "JS port",
+      "integrated PAE rendering",
+      "Alpha optional SVG import",
+      "external benchmark",
+      "additional transition diagnostic video (time limit)"
+    ]
+  },
+  "files": {
+    "PME_TRAFFIC_SIGN_P0.2.1_Runtime.zip": {
+      "bytes": 767423,
+      "sha256": "0170eb1680640eb5959b197c7b1016c290a764883a3e5bef30be6420c3247814",
+      "manifestEntries": 356
+    },
+    "PME_TRAFFIC_SIGN_P0.2.1_Portable.zip": {
+      "bytes": 53325,
+      "sha256": "c710724f94e12e1dc3513e2a911cc23442a87e588a3d58d895e6be030ff7447a",
+      "manifestEntries": 38
+    },
+    "PME_TRAFFIC_SIGN_P0.2.1_Evidence.zip": {
+      "bytes": 12989500,
+      "sha256": "760db7a49a63265841f90491f58d780e788dfe8b1682baa3cd3a58cf80da5b2d",
+      "manifestEntries": 2570
+    }
+  }
+}

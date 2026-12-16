@@ -1,0 +1,43 @@
+{
+  "version": "PME-Natural/0.2",
+  "title": "Transition idle walk run idle",
+  "seconds": 8,
+  "palette": "black-white",
+  "ground": 276,
+  "actors": [
+    {
+      "id": "person",
+      "x": 130,
+      "actions": [
+        {
+          "start": 0,
+          "end": 0.5,
+          "type": "idle"
+        },
+        {
+          "start": 0.5,
+          "end": 4,
+          "type": "walk",
+          "to": 250
+        },
+        {
+          "start": 4,
+          "end": 7.5,
+          "type": "run",
+          "to": 450
+        },
+        {
+          "start": 7.5,
+          "end": 8,
+          "type": "idle"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "zoom": 1.4,
+    "centerX": 310,
+    "centerY": 225
+  },
+  "objects": []
+}

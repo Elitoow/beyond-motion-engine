@@ -1,0 +1,23 @@
+{
+  "status": "candidate",
+  "PASS": {
+    "portable_tests": 23,
+    "camera_regressions": 17,
+    "natural_regressions": 62,
+    "reference_png": 576,
+    "reference_camera": 576,
+    "reference_world_commands": 576,
+    "reference_mp4_byte_equal": true,
+    "meeting_frames": 96
+  },
+  "BLOCKED": [
+    "Beta autonomous JS integration not attempted; prior bridge transfer blocked"
+  ],
+  "NOT_TESTED": [
+    "independent Gemma qualification",
+    "PAE synthesis",
+    "external benchmark",
+    "cross-platform equality"
+  ],
+  "FAIL": []
+}

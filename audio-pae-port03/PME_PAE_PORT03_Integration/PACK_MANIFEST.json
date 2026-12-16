@@ -1,0 +1,41 @@
+{
+ "package": "PME_PAE_PORT03_Integration",
+ "line": "PORT-03 divergence resolved",
+ "clock": {
+  "fps": 24,
+  "sampleRate": 48000,
+  "samplesPerFrame": 2000
+ },
+ "runAfterExtract": "node tests/serve_portable.js 8700",
+ "entry": "engine/workbench.html",
+ "avEntry": "engine/av-test.html",
+ "diagnosis": "engine/diagnose.html",
+ "api": {
+  "engine": "engine/pae.js",
+  "audiovisual": "engine/av.js",
+  "port02": "engine/port02.js",
+  "examples": "engine/examples.js"
+ },
+ "divergence": {
+  "status": "RESOLVED",
+  "cause": "inst_percussion has duplicate MIDI values (35, 40, 41, 57 each twice); sorting only by MIDI left the tie to enumeration order",
+  "fix": "total order: midi, then audio length, then note name",
+  "preservesReference": "the reference already chose the shorter MIDI-40 candidate (31618 samples); the explicit key chooses the same one",
+  "result": "all six stems byte-identical between Node and browser"
+ },
+ "behaviourChanges": [
+  "renderMusic throws when the composer writes for an instrument the bank lacks",
+  "all three Node reference scripts refuse instead of skipping",
+  "the server locates the engine in five layouts, including inside the ZIP",
+  "tools derive ROOT from their own path; no hardcoded tree"
+ ],
+ "testKinds": {
+  "experimental": "examples.js — Meeting and O Tamanho do Problema C are scenarios composed to exercise the engine, not Delta projects",
+  "port02Contract": "port02.js — consumes the real future_audio_timeline.original.json and fabricates no contacts, because that contract declares EDITORIAL_REFERENCE_ONLY_NO_AUDIO"
+ },
+ "openItems": [
+  "onset anomaly",
+  "LUMA level match",
+  "true peak on traffic_sign"
+ ]
+}

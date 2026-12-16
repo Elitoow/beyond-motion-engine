@@ -1,0 +1,62 @@
+{
+  "version": "PME-Portable/0.1",
+  "title": "Two Actors Crossing",
+  "fps": 24,
+  "frames": 96,
+  "scenes": {
+    "crossing": {
+      "version": "PME-Natural/0.2",
+      "title": "Two Actors Crossing",
+      "seconds": 4,
+      "palette": "black-white",
+      "ground": 276,
+      "groundLine": true,
+      "actors": [
+        {
+          "id": "left_walker",
+          "x": 140,
+          "face": 1,
+          "actions": [
+            { "start": 0, "end": 2.5, "type": "walk", "to": 280 },
+            { "start": 2.5, "end": 4, "type": "idle" }
+          ]
+        },
+        {
+          "id": "right_walker",
+          "x": 500,
+          "face": -1,
+          "actions": [
+            { "start": 0, "end": 2.5, "type": "walk", "to": 360 },
+            { "start": 2.5, "end": 4, "type": "idle" }
+          ]
+        }
+      ],
+      "objects": [
+        { "id": "marker_box", "kind": "box", "x": 320, "scale": 0.55 }
+      ]
+    }
+  },
+  "shots": [
+    { "id": "approach", "scene": "crossing", "start": 0, "end": 48, "localStart": 0 },
+    { "id": "hold", "scene": "crossing", "start": 48, "end": 96, "localStart": 48 }
+  ],
+  "camera": {
+    "version": "PME-Camera/0.1",
+    "fps": 24,
+    "frames": 96,
+    "segments": [
+      {
+        "start": 0,
+        "end": 48,
+        "mode": "move",
+        "camera": { "zoom": 1.0, "centerX": 320, "centerY": 205 }
+      },
+      {
+        "start": 48,
+        "end": 96,
+        "mode": "hold",
+        "camera": { "zoom": 1.18, "centerX": 320, "centerY": 200 }
+      }
+    ]
+  }
+}

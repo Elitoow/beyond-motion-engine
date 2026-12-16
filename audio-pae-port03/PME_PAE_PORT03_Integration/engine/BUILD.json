@@ -1,0 +1,19 @@
+{
+ "runtime": "PAE portable",
+ "source": "core/src",
+ "copiedVerbatim": 44,
+ "patchedAtSeam": [
+  "soundbank/soundbank.js",
+  "core/wav.js",
+  "soundscape/field-bed.js"
+ ],
+ "replacedWholesale": [
+  "soundbank/loader.js"
+ ],
+ "excluded": [
+  "asset/resolver.js"
+ ],
+ "untouchedHashMatches": 44,
+ "untouchedTotal": 44,
+ "note": "The engine is the original. Only I/O seams differ."
+}

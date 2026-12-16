@@ -1,0 +1,63 @@
+{
+  "version": "ART-04.1 experimental",
+  "archives": {
+    "PME_ART041_Cinematic_Runtime.zip": {
+      "bytes": 78668,
+      "sha256": "702a066c0f0fcfbfb37ef6e812c144a9a654937f5df6e23d4ee1e463d0fab3d2",
+      "manifest_entries": 67
+    },
+    "PME_ART041_Cinematic_Evidence.zip": {
+      "bytes": 4150002,
+      "sha256": "87e3b88dab532738f45b18bdd35ab466719267ef39b962d195be5e65460bedba",
+      "manifest_entries": 157
+    }
+  },
+  "media": {
+    "Duracoes-comparativo.mp4": {
+      "width": 1280,
+      "height": 720,
+      "fps": "24/1",
+      "frames": 48,
+      "duration": 2.0,
+      "audio": 0,
+      "sha256": "d048935f6f596162eab492efa076b2871aae0b7f15d4889df56a9ed8badeff34"
+    },
+    "ABC-comparativo.mp4": {
+      "width": 1920,
+      "height": 360,
+      "fps": "24/1",
+      "frames": 576,
+      "duration": 24.0,
+      "audio": 0,
+      "sha256": "c4013229150c5b309e3faf8014e00bfab8c40dc4eced09222c0ddf1eae851623"
+    },
+    "C-camera.mp4": {
+      "width": 640,
+      "height": 360,
+      "fps": "24/1",
+      "frames": 576,
+      "duration": 24.0,
+      "audio": 0,
+      "sha256": "f1b97725e0f68c3dba6bd2e57a893dbd45923eb6a31355206afc83033e3b2076"
+    },
+    "A-original.mp4": {
+      "width": 640,
+      "height": 360,
+      "fps": "24/1",
+      "frames": 576,
+      "duration": 24.0,
+      "audio": 0,
+      "sha256": "15317d83196b78288a5f4b6e667e9f724617ab56bfe66d073114ba56d4d3e4c8"
+    },
+    "B-camera.mp4": {
+      "width": 640,
+      "height": 360,
+      "fps": "24/1",
+      "frames": 576,
+      "duration": 24.0,
+      "audio": 0,
+      "sha256": "e641660dc631ad6d4e3cb2c36139fb19894b2ddfe6e09c48548fefa0c8bd77c3"
+    }
+  },
+  "status": "artistic approval pending"
+}

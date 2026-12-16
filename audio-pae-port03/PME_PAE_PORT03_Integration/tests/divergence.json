@@ -1,0 +1,188 @@
+{
+ "ok": true,
+ "env": {
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "sampleRate": 48000,
+  "nodeRuntime": "node (core/src)"
+ },
+ "inventory": {
+  "inst_harp": {
+   "present": true,
+   "samples": 10,
+   "lengths": [
+    240000,
+    240000,
+    240000,
+    240000,
+    240000,
+    240000,
+    17900,
+    23558,
+    20536,
+    10284
+   ]
+  },
+  "inst_percussion": {
+   "present": true,
+   "samples": 12,
+   "lengths": [
+    14285,
+    59235,
+    31618,
+    39192,
+    106094,
+    134618,
+    17183,
+    28265,
+    8313,
+    31172,
+    5165,
+    70300
+   ]
+  }
+ },
+ "stems": {
+  "meeting_music": {
+   "samples": 192000,
+   "channels": 2,
+   "differing": 0,
+   "percent": 0,
+   "firstDivergentIndex": -1,
+   "firstDivergentFrame": null,
+   "maxAbsError": 0,
+   "rmse": 0,
+   "peakDb": {
+    "browser": -22,
+    "node": -22,
+    "delta": 0
+   },
+   "gatedDb": {
+    "browser": -39.0284,
+    "node": -39.0284,
+    "delta": 1e-05
+   },
+   "identical": true
+  },
+  "meeting_effects": {
+   "samples": 192000,
+   "channels": 2,
+   "differing": 0,
+   "percent": 0,
+   "firstDivergentIndex": -1,
+   "firstDivergentFrame": null,
+   "maxAbsError": 0,
+   "rmse": 0,
+   "peakDb": {
+    "browser": -7.9927,
+    "node": -7.9927,
+    "delta": -3.2e-05
+   },
+   "gatedDb": {
+    "browser": -23.7746,
+    "node": -23.7746,
+    "delta": -2.7e-05
+   },
+   "identical": true
+  },
+  "meeting_master": {
+   "samples": 192000,
+   "channels": 2,
+   "differing": 0,
+   "percent": 0,
+   "firstDivergentIndex": -1,
+   "firstDivergentFrame": null,
+   "maxAbsError": 0,
+   "rmse": 0,
+   "peakDb": {
+    "browser": -7.8213,
+    "node": -7.8213,
+    "delta": -8e-06
+   },
+   "gatedDb": {
+    "browser": -29.1115,
+    "node": -29.1115,
+    "delta": -1.8e-05
+   },
+   "identical": true
+  },
+  "tamanho_music": {
+   "samples": 1152000,
+   "channels": 2,
+   "differing": 0,
+   "percent": 0,
+   "firstDivergentIndex": -1,
+   "firstDivergentFrame": null,
+   "maxAbsError": 0,
+   "rmse": 0,
+   "peakDb": {
+    "browser": -20,
+    "node": -20,
+    "delta": 0
+   },
+   "gatedDb": {
+    "browser": -37.9807,
+    "node": -37.9807,
+    "delta": 3e-05
+   },
+   "identical": true
+  },
+  "tamanho_effects": {
+   "samples": 1152000,
+   "channels": 2,
+   "differing": 0,
+   "percent": 0,
+   "firstDivergentIndex": -1,
+   "firstDivergentFrame": null,
+   "maxAbsError": 0,
+   "rmse": 0,
+   "peakDb": {
+    "browser": -10.0578,
+    "node": -10.0578,
+    "delta": 2.8e-05
+   },
+   "gatedDb": {
+    "browser": -29.224,
+    "node": -29.224,
+    "delta": -1.6e-05
+   },
+   "identical": true
+  },
+  "tamanho_master": {
+   "samples": 1152000,
+   "channels": 2,
+   "differing": 0,
+   "percent": 0,
+   "firstDivergentIndex": -1,
+   "firstDivergentFrame": null,
+   "maxAbsError": 0,
+   "rmse": 0,
+   "peakDb": {
+    "browser": -9.9235,
+    "node": -9.9235,
+    "delta": 4e-05
+   },
+   "gatedDb": {
+    "browser": -34.5392,
+    "node": -34.5392,
+    "delta": 6e-06
+   },
+   "identical": true
+  }
+ },
+ "determinism": {
+  "meeting": {
+   "identical": true,
+   "differing": 0,
+   "maxAbsError": 0
+  },
+  "tamanho": {
+   "identical": true,
+   "differing": 0,
+   "maxAbsError": 0
+  }
+ },
+ "inventoryManifest": [
+  "inst_harp:10",
+  "inst_percussion:12"
+ ]
+}

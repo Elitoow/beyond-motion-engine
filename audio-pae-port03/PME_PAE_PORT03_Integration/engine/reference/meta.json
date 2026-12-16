@@ -1,0 +1,63 @@
+{
+ "runtime": "node (core/src)",
+ "stems": {
+  "meeting_music": {
+   "samples": 192000,
+   "channels": 2,
+   "peakDb": -22,
+   "gatedDb": -39.0284,
+   "wavBytes": 1152044,
+   "wavSha256": "ea56d0a7b49e63eb1bc5d6352e1f940fbb3840bfde0af1f3f245021cab73aa07"
+  },
+  "meeting_effects": {
+   "samples": 192000,
+   "channels": 2,
+   "peakDb": -7.9927,
+   "gatedDb": -23.7746,
+   "wavBytes": 1152044,
+   "wavSha256": "542c90540a41b20fd68c938cf1b9c3834053f6e0345f4db471fe1c38ba0d11d1"
+  },
+  "meeting_master": {
+   "samples": 192000,
+   "channels": 2,
+   "peakDb": -7.8213,
+   "gatedDb": -29.1115,
+   "wavBytes": 1152044,
+   "wavSha256": "15b61a863f32ee71e22c7e267179c612a550040cab08105a2b75c8b626a0835f"
+  },
+  "meeting_info": {
+   "frames": 96,
+   "samples": 192000,
+   "expected": 192000
+  },
+  "tamanho_music": {
+   "samples": 1152000,
+   "channels": 2,
+   "peakDb": -20,
+   "gatedDb": -37.9807,
+   "wavBytes": 6912044,
+   "wavSha256": "c1e04eaaa5fe17c9791986881ac7cdbc3da7a0a24db08cee209272c8abf08fef"
+  },
+  "tamanho_effects": {
+   "samples": 1152000,
+   "channels": 2,
+   "peakDb": -10.0578,
+   "gatedDb": -29.224,
+   "wavBytes": 6912044,
+   "wavSha256": "c5f5a7e76047f04d3f6f34d2800b25c828476809ccf1540625da4b45e427341d"
+  },
+  "tamanho_master": {
+   "samples": 1152000,
+   "channels": 2,
+   "peakDb": -9.9235,
+   "gatedDb": -34.5392,
+   "wavBytes": 6912044,
+   "wavSha256": "3d376fd4ff26bb2747080de6e4c57f4a2600b79ff5abe46681f1b819501352f1"
+  },
+  "tamanho_info": {
+   "frames": 576,
+   "samples": 1152000,
+   "expected": 1152000
+  }
+ }
+}

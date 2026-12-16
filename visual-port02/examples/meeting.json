@@ -1,0 +1,111 @@
+{
+  "version": "PME-Portable/0.1",
+  "title": "Encontro",
+  "fps": 24,
+  "frames": 96,
+  "scenes": {
+    "meeting": {
+      "version": "PME-Natural/0.2",
+      "title": "Encontro",
+      "seconds": 4,
+      "palette": "black-white",
+      "ground": 276,
+      "groundLine": true,
+      "actors": [
+        {
+          "id": "a",
+          "x": 180,
+          "face": 1,
+          "actions": [
+            {
+              "start": 0,
+              "end": 2.5,
+              "type": "walk",
+              "to": 260
+            },
+            {
+              "start": 2.5,
+              "end": 4,
+              "type": "idle"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "x": 450,
+          "face": -1,
+          "actions": [
+            {
+              "start": 0,
+              "end": 2.5,
+              "type": "walk",
+              "to": 370
+            },
+            {
+              "start": 2.5,
+              "end": 4,
+              "type": "idle"
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "id": "box",
+          "kind": "box",
+          "x": 320,
+          "scale": 0.6
+        }
+      ]
+    }
+  },
+  "shots": [
+    {
+      "id": "first",
+      "scene": "meeting",
+      "start": 0,
+      "end": 48,
+      "localStart": 0
+    },
+    {
+      "id": "second",
+      "scene": "meeting",
+      "start": 48,
+      "end": 96,
+      "localStart": 48
+    }
+  ],
+  "camera": {
+    "version": "PME-Camera/0.1",
+    "fps": 24,
+    "frames": 96,
+    "segments": [
+      {
+        "start": 0,
+        "end": 48,
+        "mode": "move",
+        "camera": {
+          "zoom": 1,
+          "centerX": 320,
+          "centerY": 205
+        },
+        "to": {
+          "zoom": 1.1,
+          "centerX": 320,
+          "centerY": 205
+        },
+        "easing": "smootherstep"
+      },
+      {
+        "start": 48,
+        "end": 96,
+        "mode": "hold",
+        "camera": {
+          "zoom": 1.1,
+          "centerX": 320,
+          "centerY": 205
+        }
+      }
+    ]
+  }
+}

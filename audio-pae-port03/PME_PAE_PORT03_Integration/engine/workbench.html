@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAE Portable — bancada</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 14px/1.5 ui-monospace, "Cascadia Mono", Menlo, monospace;
+         background: #14161a; color: #d7dce3; }
+  header { padding: 16px 20px; border-bottom: 1px solid #262b33; }
+  h1 { margin: 0 0 4px; font-size: 16px; font-weight: 600; letter-spacing: .02em; }
+  .sub { color: #7d8794; font-size: 12px; }
+  main { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 20px; }
+  section { border: 1px solid #262b33; border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+  h2 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase;
+       letter-spacing: .08em; color: #8b95a3; font-weight: 600; }
+  button { background: #232833; color: #d7dce3; border: 1px solid #333a47;
+           border-radius: 6px; padding: 7px 12px; font: inherit; cursor: pointer; }
+  button:hover:not(:disabled) { background: #2b3140; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: #2b5c47; border-color: #357a5c; }
+  button.primary:hover:not(:disabled) { background: #327055; }
+  label { display: block; margin-bottom: 8px; color: #9aa4b2; font-size: 12px; }
+  input, select { width: 100%; box-sizing: border-box; background: #1b1f26;
+                  color: #d7dce3; border: 1px solid #303745; border-radius: 5px;
+                  padding: 6px 8px; font: inherit; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #22272f;
+           font-size: 12px; }
+  th { color: #7d8794; font-weight: 500; text-transform: uppercase;
+       letter-spacing: .06em; font-size: 10px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .empty { color: #6c7683; padding: 14px 8px; font-size: 12px; }
+  #log { max-height: 220px; overflow-y: auto; font-size: 12px; color: #9aa4b2;
+         white-space: pre-wrap; }
+  .ok { color: #6fcf97; } .err { color: #f2777a; } .warn { color: #e5c07b; }
+  .status { font-size: 12px; color: #8b95a3; }
+  .meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+           margin-top: 10px; }
+  .meter div { background: #1b1f26; border-radius: 5px; padding: 8px; }
+  .meter span { display: block; color: #6c7683; font-size: 10px;
+                text-transform: uppercase; letter-spacing: .06em; }
+  .meter strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .del { background: transparent; border: none; color: #6c7683; cursor: pointer;
+         padding: 0 4px; font-size: 14px; }
+  .del:hover { color: #f2777a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PAE Portable — bancada</h1>
+  <div class="sub">O motor é o original: mesmo compositor, mesmo mixer, mesmos operadores.
+      O WebAudio só reproduz o que o motor produziu.</div>
+</header>
+
+<main>
+  <div>
+    <section>
+      <h2>Motor</h2>
+      <div id="engineStatus" class="status">a carregar bancos…</div>
+      <div class="meter" id="meters" style="display:none">
+        <div><span>duração</span><strong id="mDur">—</strong></div>
+        <div><span>amostras</span><strong id="mSamp">—</strong></div>
+        <div><span>pico</span><strong id="mPeak">—</strong></div>
+        <div><span>gated</span><strong id="mGated">—</strong></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Música</h2>
+      <label>Instrumento
+        <select id="instrument"><option>inst_harp</option></select>
+      </label>
+      <div class="row" style="margin-bottom:8px">
+        <label style="margin:0">Segundos
+          <input id="musicSeconds" type="number" value="6" min="1" max="30" step="1">
+        </label>
+        <label style="margin:0">Intensidade
+          <input id="musicIntensity" type="number" value="0.45" min="0" max="1" step="0.05">
+        </label>
+      </div>
+      <button id="btnMusic">Tocar música</button>
+    </section>
+
+    <section>
+      <h2>Efeitos</h2>
+      <label>Som do FoleyBank
+        <select id="sfxId"></select>
+      </label>
+      <button id="btnSfx">Tocar efeito</button>
+    </section>
+
+    <section>
+      <h2>Exportar</h2>
+      <button id="btnRender" class="primary">Renderizar mistura</button>
+      <button id="btnExport" style="margin-left:8px" disabled>Exportar WAV</button>
+    </section>
+  </div>
+
+  <div>
+    <section>
+      <h2>Timeline de eventos</h2>
+      <div class="row" style="margin-bottom:10px">
+        <label style="margin:0">Frame
+          <input id="evFrame" type="number" value="24" min="0" max="143" step="1">
+        </label>
+        <label style="margin:0">Som
+          <select id="evSound"></select>
+        </label>
+        <label style="margin:0">Ganho (dB)
+          <input id="evGain" type="number" value="0" min="-40" max="12" step="1">
+        </label>
+        <div style="flex:0 0 auto; display:flex; align-items:flex-end">
+          <button id="btnAdd">Adicionar</button>
+        </div>
+      </div>
+      <table>
+        <thead><tr>
+          <th>Frame</th><th>Amostra</th><th>Som</th><th class="num">Ganho</th><th></th>
+        </tr></thead>
+        <tbody id="timelineBody"></tbody>
+      </table>
+      <div id="timelineEmpty" class="empty">Sem eventos. A 24 fps, frame N começa na amostra N × 2000.</div>
+    </section>
+
+    <section>
+      <h2>Registo</h2>
+      <div id="log"></div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import { createEngine, play, measure, DEFAULT_FPS } from "./pae.js";
+
+const SAMPLE_PER_FRAME = 2000;      // 48000 / 24, exact by construction
+const SR = 48000;
+
+const ui = (id) => document.getElementById(id);
+function log(msg, cls = "") {
+  const el = ui("log");
+  const line = document.createElement("div");
+  if (cls) line.className = cls;
+  line.textContent = msg;
+  el.prepend(line);
+}
+
+let engine = null;
+let audioCtx = null;
+let lastMix = null;
+const events = [];   // { frame, soundId, gainDb }
+
+async function boot() {
+  try {
+    engine = await createEngine({
+      assetsUrl: "./assets",
+      onProgress: (done, total) => {
+        ui("engineStatus").textContent = `a carregar ${done}/${total}…`;
+      },
+    });
+
+    const sounds = [...engine.bank.soundIds()].sort();
+    const insts = [...engine.bank.instrumentIds()].sort();
+    const foleyIds = (engine.foley.entries || []).map((e) => e.id).sort();
+    const all = [...new Set([...sounds, ...foleyIds])];
+
+    ui("instrument").innerHTML = insts.map((i) => `<option>${i}</option>`).join("");
+    ui("sfxId").innerHTML = all.map((i) => `<option>${i}</option>`).join("");
+    ui("evSound").innerHTML = all.map((i) => `<option>${i}</option>`).join("");
+
+    ui("engineStatus").innerHTML =
+      `<span class="ok">pronto</span> — ${insts.length} instrumento(s), ` +
+      `${all.length} som(ns), ${SR} Hz, ${SAMPLE_PER_FRAME} amostras/frame`;
+    log(`motor carregado: ${all.length} sons, ${insts.length} instrumentos`, "ok");
+
+    // Seeds the engine so the first interaction is audio, not a permission prompt.
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: SR });
+  } catch (e) {
+    ui("engineStatus").innerHTML = `<span class="err">falhou: ${e.message}</span>`;
+    log(`erro no arranque: ${e.message}`, "err");
+    console.error(e);
+  }
+}
+
+async function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: SR });
+  if (audioCtx.state === "suspended") await audioCtx.resume();
+  return audioCtx;
+}
+
+function showMeters(buf) {
+  const m = measure(buf);
+  ui("meters").style.display = "grid";
+  ui("mDur").textContent = `${m.seconds.toFixed(3)} s`;
+  ui("mSamp").textContent = m.samples.toLocaleString("pt-BR");
+  ui("mPeak").textContent = `${m.peakDb.toFixed(2)} dB`;
+  ui("mGated").textContent = `${m.gatedDb.toFixed(2)} dB`;
+}
+
+function renderTimelineRow(ev, index) {
+  const tr = document.createElement("tr");
+  tr.innerHTML =
+    `<td class="num">${ev.frame}</td>` +
+    `<td class="num">${ev.frame * SAMPLE_PER_FRAME}</td>` +
+    `<td>${ev.soundId}</td>` +
+    `<td class="num">${ev.gainDb > 0 ? "+" : ""}${ev.gainDb}</td>` +
+    `<td><button class="del" data-i="${index}" title="remover">×</button></td>`;
+  return tr;
+}
+
+function redrawTimeline() {
+  const body = ui("timelineBody");
+  body.innerHTML = "";
+  events.forEach((ev, i) => body.appendChild(renderTimelineRow(ev, i)));
+  ui("timelineEmpty").style.display = events.length ? "none" : "block";
+  ui("btnRender").disabled = !engine || (events.length === 0 && !ui("btnMusic"));
+}
+
+ui("btnAdd").addEventListener("click", () => {
+  const frame = Math.max(0, Math.min(143, parseInt(ui("evFrame").value, 10) || 0));
+  const soundId = ui("evSound").value;
+  const gainDb = parseFloat(ui("evGain").value) || 0;
+  if (!soundId) return;
+  events.push({ frame, soundId, gainDb });
+  events.sort((a, b) => a.frame - b.frame);
+  ui("evFrame").value = Math.min(143, frame + 12);
+  redrawTimeline();
+  log(`evento: frame ${frame} → amostra ${frame * SAMPLE_PER_FRAME}, ${soundId}`);
+});
+
+ui("timelineBody").addEventListener("click", (e) => {
+  const b = e.target.closest("button.del");
+  if (!b) return;
+  const i = parseInt(b.dataset.i, 10);
+  const [removed] = events.splice(i, 1);
+  redrawTimeline();
+  log(`removido: frame ${removed.frame}, ${removed.soundId}`);
+});
+
+ui("btnMusic").addEventListener("click", async () => {
+  if (!engine) return;
+  try {
+    const ctx = await ensureAudio();
+    const seconds = parseFloat(ui("musicSeconds").value) || 6;
+    const buf = engine.renderMusic({
+      seconds,
+      instrument: ui("instrument").value,
+      intensity: parseFloat(ui("musicIntensity").value),
+    });
+    if (!buf) { log("o compositor não produziu notas", "warn"); return; }
+    showMeters(buf);
+    play(ctx, buf);
+    log(`música: ${seconds}s, ${buf.length} amostras, pico ${measure(buf).peakDb.toFixed(2)} dB`, "ok");
+  } catch (e) {
+    log(`erro na música: ${e.message}`, "err");
+    console.error(e);
+  }
+});
+
+ui("btnSfx").addEventListener("click", async () => {
+  if (!engine) return;
+  try {
+    const ctx = await ensureAudio();
+    const id = ui("sfxId").value;
+    const buf = engine.loadSound(id);
+    if (!buf) { log(`som "${id}" não encontrado`, "err"); return; }
+    showMeters(buf);
+    play(ctx, buf);
+    log(`efeito: ${id}, ${buf.length} amostras`, "ok");
+  } catch (e) {
+    log(`erro no efeito: ${e.message}`, "err");
+    console.error(e);
+  }
+});
+
+ui("btnRender").addEventListener("click", async () => {
+  if (!engine) return;
+  try {
+    const seconds = parseFloat(ui("musicSeconds").value) || 6;
+
+    // Music and effects are rendered separately and summed by the engine's mixer, so the
+    // result is the same either way: there is one mix path, not a browser one and a Node one.
+    const music = engine.renderMusic({
+      seconds,
+      instrument: ui("instrument").value,
+      intensity: parseFloat(ui("musicIntensity").value),
+    });
+
+    let fx = null;
+    if (events.length) {
+      const perEvent = [];
+      const maxFrame = Math.max(...events.map((e) => e.frame));
+      const needed = Math.max(seconds, (maxFrame / DEFAULT_FPS) + 1.5);
+      for (const ev of events) {
+        const buf = engine.loadSound(ev.soundId);
+        if (!buf) { log(`evento ignorado, som ausente: ${ev.soundId}`, "warn"); continue; }
+        const at = ev.frame * SAMPLE_PER_FRAME;
+        const bus = new (await import("./pae.js")).AudioBuffer(2, Math.round(needed * SR), SR);
+        const len = Math.min(buf.length, bus.length - at);
+        const g = Math.pow(10, ev.gainDb / 20);
+        for (let c = 0; c < 2; c++) {
+          const src = buf.channels[Math.min(c, buf.numberOfChannels - 1)];
+          for (let i = 0; i < len; i++) bus.channels[c][at + i] += src[i] * g;
+        }
+        perEvent.push(bus);
+      }
+      fx = engine.mix(perEvent, needed);
+    }
+
+    const total = Math.max(music ? music.length : 0, fx ? fx.length : 0) / SR;
+    lastMix = engine.mix([music, fx], total);
+    showMeters(lastMix);
+    ui("btnExport").disabled = false;
+
+    const m = measure(lastMix);
+    log(`mistura: ${m.seconds.toFixed(3)}s, ${m.samples} amostras, ` +
+        `pico ${m.peakDb.toFixed(2)} dB, gated ${m.gatedDb.toFixed(2)} dB`, "ok");
+
+    const ctx = await ensureAudio();
+    play(ctx, lastMix);
+  } catch (e) {
+    log(`erro na mistura: ${e.message}`, "err");
+    console.error(e);
+  }
+});
+
+ui("btnExport").addEventListener("click", async () => {
+  if (!lastMix || !engine) return;
+  try {
+    const bytes = engine.exportWav(lastMix, { bitDepth: 24 });
+    const blob = new Blob([bytes], { type: "audio/wav" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `pae-portable-${lastMix.length}-samples.wav`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+    // The byte count is the honest proof that a real file exists.
+    log(`WAV exportado: ${bytes.length.toLocaleString("pt-BR")} bytes, ` +
+        `24-bit, ${lastMix.length} amostras`, "ok");
+    window.__paeExport = { bytes: bytes.length, samples: lastMix.length,
+                           peakDb: measure(lastMix).peakDb };
+  } catch (e) {
+    log(`erro na exportação: ${e.message}`, "err");
+    console.error(e);
+  }
+});
+
+redrawTimeline();
+boot();
+
+// Exposed so a browser test can drive the page without clicking.
+window.__pae = {
+  ready: () => !!engine,
+  events: () => events.slice(),
+  addEvent: (frame, soundId, gainDb = 0) => {
+    events.push({ frame, soundId, gainDb });
+    events.sort((a, b) => a.frame - b.frame);
+    redrawTimeline();
+  },
+  render: () => ui("btnRender").click(),
+  exportWav: () => ui("btnExport").click(),
+  measureMix: () => (lastMix ? measure(lastMix) : null),
+  mix: () => lastMix,
+};
+</script>
+</body>
+</html>

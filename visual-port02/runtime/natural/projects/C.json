@@ -1,0 +1,34 @@
+{
+  "version": "PME-Natural/0.2",
+  "title": "C sit_stand",
+  "seconds": 4,
+  "palette": "black-white",
+  "ground": 276,
+  "actors": [
+    {
+      "id": "person",
+      "x": 320,
+      "actions": [
+        {
+          "start": 0,
+          "end": 4,
+          "type": "sit_stand",
+          "target": "chair"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "zoom": 1.4,
+    "centerX": 310,
+    "centerY": 225
+  },
+  "objects": [
+    {
+      "id": "chair",
+      "kind": "chair",
+      "x": 306,
+      "scale": 0.75
+    }
+  ]
+}

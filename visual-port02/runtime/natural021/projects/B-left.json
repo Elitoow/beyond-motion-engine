@@ -1,0 +1,38 @@
+{
+  "version": "PME-Natural/0.2",
+  "title": "B run",
+  "seconds": 4,
+  "palette": "black-white",
+  "ground": 276,
+  "actors": [
+    {
+      "id": "person",
+      "x": 425,
+      "actions": [
+        {
+          "start": 0,
+          "end": 0.3,
+          "type": "idle"
+        },
+        {
+          "start": 0.3,
+          "end": 3.7,
+          "type": "run",
+          "to": 195
+        },
+        {
+          "start": 3.7,
+          "end": 4,
+          "type": "idle"
+        }
+      ],
+      "face": -1
+    }
+  ],
+  "camera": {
+    "zoom": 1.4,
+    "centerX": 310,
+    "centerY": 225
+  },
+  "objects": []
+}

@@ -1,0 +1,54 @@
+{
+  "version": "PME-Portable/0.1",
+  "fps": 24,
+  "resolution": [
+    640,
+    360
+  ],
+  "actions": [
+    "idle",
+    "walk",
+    "run",
+    "sit_stand",
+    "lift_box",
+    "push_resistant"
+  ],
+  "objects": [
+    "car",
+    "motorcycle",
+    "bicycle",
+    "door",
+    "chair",
+    "table",
+    "box",
+    "ladder",
+    "tool",
+    "building"
+  ],
+  "palettes": [
+    "black-white",
+    "white-black",
+    "yellow-black"
+  ],
+  "camera": [
+    "hold",
+    "move",
+    "follow",
+    "cut"
+  ],
+  "easing": [
+    "linear",
+    "smoothstep",
+    "smootherstep"
+  ],
+  "audio": "editorial events only",
+  "unsupported": [
+    "bolt",
+    "automatic turn",
+    "legacy ActingBank gestures",
+    "vehicle interaction",
+    "Alpha SVG import",
+    "PAE synthesis",
+    "browser-only compilation"
+  ]
+}

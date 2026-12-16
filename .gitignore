@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+node_modules/
+output/
+out-demo-*/
+.env
+.DS_Store
+Thumbs.db

@@ -1,0 +1,423 @@
+{
+ "version": "0.1.0",
+ "sounds": [
+  {
+   "id": "button_click",
+   "category": "foley",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "see licenses/plinkfx/ in source repo",
+   "source": "free-sfx-library",
+   "page": "https://github.com/Robj1925/free-sfx-library",
+   "description": "button click (3 variants)",
+   "tags": [
+    "button",
+    "click"
+   ],
+   "loopable": false,
+   "variants": [
+    {
+     "file": "prepared/button_click__v1.wav",
+     "web_file": "web/button_click__v1.mp3",
+     "source_asset": "button_click__v1",
+     "duration": 0.1108,
+     "loopable": false,
+     "loop": null
+    },
+    {
+     "file": "prepared/button_click__v2.wav",
+     "web_file": "web/button_click__v2.mp3",
+     "source_asset": "button_click__v2",
+     "duration": 0.1033,
+     "loopable": false,
+     "loop": null
+    },
+    {
+     "file": "prepared/button_click__v3.wav",
+     "web_file": "web/button_click__v3.mp3",
+     "source_asset": "button_click__v3",
+     "duration": 0.1126,
+     "loopable": false,
+     "loop": null
+    }
+   ],
+   "license_note": "pack license text archived under licenses/<pack>/ in the source repo"
+  },
+  {
+   "id": "door_close",
+   "category": "foley",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "see licenses/plinkfx/ in source repo",
+   "source": "free-sfx-library",
+   "page": "https://github.com/Robj1925/free-sfx-library",
+   "description": "door close (4 variants)",
+   "tags": [
+    "door",
+    "close"
+   ],
+   "loopable": false,
+   "variants": [
+    {
+     "file": "prepared/door_close__v1.wav",
+     "web_file": "web/door_close__v1.mp3",
+     "source_asset": "door_close__v1",
+     "duration": 0.9109,
+     "loopable": false,
+     "loop": null
+    },
+    {
+     "file": "prepared/door_close__v2.wav",
+     "web_file": "web/door_close__v2.mp3",
+     "source_asset": "door_close__v2",
+     "duration": 0.9277,
+     "loopable": false,
+     "loop": null
+    },
+    {
+     "file": "prepared/door_close__v3.wav",
+     "web_file": "web/door_close__v3.mp3",
+     "source_asset": "door_close__v3",
+     "duration": 0.9086,
+     "loopable": false,
+     "loop": null
+    },
+    {
+     "file": "prepared/door_close__v4.wav",
+     "web_file": "web/door_close__v4.mp3",
+     "source_asset": "door_close__v4",
+     "duration": 0.9398,
+     "loopable": false,
+     "loop": null
+    }
+   ],
+   "license_note": "pack license text archived under licenses/<pack>/ in the source repo"
+  },
+  {
+   "id": "metal_clang",
+   "category": "foley",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "see licenses/plinkfx/ in source repo",
+   "source": "free-sfx-library",
+   "page": "https://github.com/Robj1925/free-sfx-library",
+   "description": "metal clang (4 variants)",
+   "tags": [
+    "metal",
+    "clang"
+   ],
+   "loopable": false,
+   "variants": [
+    {
+     "file": "prepared/metal_clang__v1.wav",
+     "web_file": "web/metal_clang__v1.mp3",
+     "source_asset": "metal_clang__v1",
+     "duration": 0.9752,
+     "loopable": false,
+     "loop": null
+    },
+    {
+     "file": "prepared/metal_clang__v2.wav",
+     "web_file": "web/metal_clang__v2.mp3",
+     "source_asset": "metal_clang__v2",
+     "duration": 0.8842,
+     "loopable": false,
+     "loop": null
+    },
+    {
+     "file": "prepared/metal_clang__v3.wav",
+     "web_file": "web/metal_clang__v3.mp3",
+     "source_asset": "metal_clang__v3",
+     "duration": 0.8807,
+     "loopable": false,
+     "loop": null
+    },
+    {
+     "file": "prepared/metal_clang__v4.wav",
+     "web_file": "web/metal_clang__v4.mp3",
+     "source_asset": "metal_clang__v4",
+     "duration": 0.8941,
+     "loopable": false,
+     "loop": null
+    }
+   ],
+   "license_note": "pack license text archived under licenses/<pack>/ in the source repo"
+  },
+  {
+   "id": "step_wood",
+   "category": "foley",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "see licenses/plinkfx/ in source repo",
+   "source": "free-sfx-library",
+   "page": "https://github.com/Robj1925/free-sfx-library",
+   "description": "step wood (4 variants)",
+   "tags": [
+    "step",
+    "wood"
+   ],
+   "loopable": false,
+   "variants": [
+    {
+     "file": "prepared/step_wood__v1.wav",
+     "web_file": "web/step_wood__v1.mp3",
+     "source_asset": "step_wood__v1",
+     "duration": 0.2175,
+     "loopable": false,
+     "loop": null
+    },
+    {
+     "file": "prepared/step_wood__v2.wav",
+     "web_file": "web/step_wood__v2.mp3",
+     "source_asset": "step_wood__v2",
+     "duration": 0.2147,
+     "loopable": false,
+     "loop": null
+    },
+    {
+     "file": "prepared/step_wood__v3.wav",
+     "web_file": "web/step_wood__v3.mp3",
+     "source_asset": "step_wood__v3",
+     "duration": 0.2364,
+     "loopable": false,
+     "loop": null
+    },
+    {
+     "file": "prepared/step_wood__v4.wav",
+     "web_file": "web/step_wood__v4.mp3",
+     "source_asset": "step_wood__v4",
+     "duration": 0.2192,
+     "loopable": false,
+     "loop": null
+    }
+   ],
+   "license_note": "pack license text archived under licenses/<pack>/ in the source repo"
+  }
+ ],
+ "instruments": [
+  {
+   "id": "inst_harp",
+   "kind": "instrument",
+   "category": "instrument",
+   "description": "inst harp — 10 measured roots",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Versilian Studios LLC and VSCO-2 community contributors",
+   "source": "VSCO-2-CE",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "samples": [
+    {
+     "file": "prepared/inst_harp__KSHarp_A2_mf.wav",
+     "midi": 45,
+     "note": "A2",
+     "source_asset": "inst_harp__KSHarp_A2_mf",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_harp__KSHarp_A6_mf.wav",
+     "midi": 93,
+     "note": "A6",
+     "source_asset": "inst_harp__KSHarp_A6_mf",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_harp__KSHarp_B3_mf.wav",
+     "midi": 59,
+     "note": "B3",
+     "source_asset": "inst_harp__KSHarp_B3_mf",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_harp__KSHarp_B6_mf.wav",
+     "midi": 95,
+     "note": "B6",
+     "source_asset": "inst_harp__KSHarp_B6_mf",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_harp__KSHarp_C5_mf.wav",
+     "midi": 72,
+     "note": "C5",
+     "source_asset": "inst_harp__KSHarp_C5_mf",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_harp__KSHarp_D4_mf.wav",
+     "midi": 62,
+     "note": "D4",
+     "source_asset": "inst_harp__KSHarp_D4_mf",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_harp__KSHarp_D7_f.wav",
+     "midi": 86,
+     "note": "D6",
+     "source_asset": "inst_harp__KSHarp_D7_f",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_harp__KSHarp_E3_mf.wav",
+     "midi": 52,
+     "note": "E3",
+     "source_asset": "inst_harp__KSHarp_E3_mf",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_harp__KSHarp_F2_mf.wav",
+     "midi": 41,
+     "note": "F2",
+     "source_asset": "inst_harp__KSHarp_F2_mf",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 24
+    },
+    {
+     "file": "prepared/inst_harp__KSHarp_F6_mf.wav",
+     "midi": 89,
+     "note": "F6",
+     "source_asset": "inst_harp__KSHarp_F6_mf",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    }
+   ]
+  },
+  {
+   "id": "inst_percussion",
+   "kind": "instrument",
+   "category": "instrument",
+   "description": "inst percussion — 12 measured roots",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Versilian Studios LLC and VSCO-2 community contributors",
+   "source": "VSCO-2-CE",
+   "page": "https://github.com/sgossner/VSCO-2-CE",
+   "samples": [
+    {
+     "file": "prepared/inst_percussion__Anvil_Hit1_v1_Sum.wav",
+     "midi": 93,
+     "note": "A6",
+     "source_asset": "inst_percussion__Anvil_Hit1_v1_Sum",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_percussion__Anvil_Hit1_v3_Sum.wav",
+     "midi": 90,
+     "note": "F#6",
+     "source_asset": "inst_percussion__Anvil_Hit1_v3_Sum",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_percussion__BDrumNewhit_v1_rr2_Sum.wav",
+     "midi": 35,
+     "note": "B1",
+     "source_asset": "inst_percussion__BDrumNewhit_v1_rr2_Sum",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_percussion__BDrumNewhit_v2_rr2_Sum.wav",
+     "midi": 40,
+     "note": "E2",
+     "source_asset": "inst_percussion__BDrumNewhit_v2_rr2_Sum",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_percussion__BDrumNewhit_v3_rr2_Sum.wav",
+     "midi": 40,
+     "note": "E2",
+     "source_asset": "inst_percussion__BDrumNewhit_v3_rr2_Sum",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_percussion__BDrumNewhit_v4_rr2_Sum.wav",
+     "midi": 35,
+     "note": "B1",
+     "source_asset": "inst_percussion__BDrumNewhit_v4_rr2_Sum",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_percussion__BDrumNewhit_v5_rr2_Sum.wav",
+     "midi": 98,
+     "note": "D7",
+     "source_asset": "inst_percussion__BDrumNewhit_v5_rr2_Sum",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_percussion__BDrumNewhit_v6_rr2_Sum.wav",
+     "midi": 41,
+     "note": "F2",
+     "source_asset": "inst_percussion__BDrumNewhit_v6_rr2_Sum",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_percussion__BDrumNewhit_v7_rr2_Sum.wav",
+     "midi": 41,
+     "note": "F2",
+     "source_asset": "inst_percussion__BDrumNewhit_v7_rr2_Sum",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_percussion__Snare2-HitNS_v1_rr2_Sum.wav",
+     "midi": 60,
+     "note": "C4",
+     "source_asset": "inst_percussion__Snare2-HitNS_v1_rr2_Sum",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_percussion__Snare2-HitNS_v3_rr2_Sum.wav",
+     "midi": 57,
+     "note": "A3",
+     "source_asset": "inst_percussion__Snare2-HitNS_v3_rr2_Sum",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    },
+    {
+     "file": "prepared/inst_percussion__Snare2-HitNS_v5_rr2_Sum.wav",
+     "midi": 57,
+     "note": "A3",
+     "source_asset": "inst_percussion__Snare2-HitNS_v5_rr2_Sum",
+     "license": "CC0-1.0",
+     "author": "Versilian Studios LLC and VSCO-2 community contributors",
+     "octave_corrected": 0
+    }
+   ]
+  }
+ ]
+}

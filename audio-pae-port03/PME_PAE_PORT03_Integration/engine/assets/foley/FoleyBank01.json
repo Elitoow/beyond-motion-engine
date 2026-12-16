@@ -1,0 +1,405 @@
+{
+ "bank": "FoleyBank01",
+ "version": "ART-A01",
+ "note": "Interaction sound for storytelling. Every entry states whether it is a recording or a synthesis, carries its licence and provenance, and has measured level so the expressive layer knows its headroom.",
+ "counts": {
+  "entries": 49,
+  "variants": 136,
+  "recorded": 49,
+  "synthesised": 0
+ },
+ "categories": {
+  "footstep": [
+   "step_wood",
+   "step_gravel",
+   "step_carpet",
+   "step_grass",
+   "step_snow",
+   "step_mud",
+   "step_sand",
+   "step_water"
+  ],
+  "impact": [
+   "impact_soft",
+   "impact_hard",
+   "thud",
+   "toss"
+  ],
+  "landing": [
+   "thud",
+   "impact_soft",
+   "impact_hard"
+  ],
+  "cloth": [
+   "fabric_touch",
+   "whoosh",
+   "swing",
+   "toss"
+  ],
+  "door": [
+   "door_open",
+   "door_close",
+   "door_heavy",
+   "lock_open"
+  ],
+  "mechanism": [
+   "lever",
+   "ratchet",
+   "mechanical_clunk",
+   "button_click"
+  ],
+  "tool": [
+   "ratchet",
+   "lever",
+   "machine_run"
+  ],
+  "wood": [
+   "wood_break",
+   "step_wood"
+  ],
+  "metal": [
+   "metal_clang",
+   "impact_hard"
+  ],
+  "water": [
+   "water_drop",
+   "splash",
+   "bubble",
+   "rain_drop"
+  ],
+  "plastic": [
+   "plastic_crinkle_1",
+   "plastic_crinkle_2",
+   "plastic_crinkle_3",
+   "plastic_shuffle_1",
+   "plastic_tap_1"
+  ],
+  "toy": [
+   "toy_rattle_1",
+   "toy_rattle_2",
+   "toy_rattle_3",
+   "toy_rustle_1",
+   "toy_plop_1",
+   "toy_bell_1"
+  ]
+ },
+ "materials": {
+  "wood": [
+   "step_wood",
+   "thud",
+   "thud",
+   "wood_break",
+   "step_wood"
+  ],
+  "metal": [
+   "impact_hard",
+   "impact_hard",
+   "ratchet",
+   "mechanical_clunk",
+   "ratchet",
+   "metal_clang",
+   "impact_hard"
+  ],
+  "plastic": [
+   "plastic_crinkle_1",
+   "plastic_shuffle_1",
+   "toy_rattle_1"
+  ],
+  "stone": [
+   "step_gravel"
+  ],
+  "fabric": [
+   "step_carpet",
+   "fabric_touch"
+  ],
+  "water": [
+   "step_water",
+   "water_drop",
+   "splash"
+  ],
+  "snow": [
+   "step_snow"
+  ],
+  "sand": [
+   "step_sand"
+  ],
+  "mud": [
+   "step_mud"
+  ],
+  "grass": [
+   "step_grass"
+  ]
+ },
+ "entries": [
+  {
+   "id": "door_close",
+   "category": "door",
+   "description": "door close (4 variants)",
+   "authored": "recorded",
+   "license": "CC0-1.0",
+   "author": "see licenses/plinkfx/ in source repo",
+   "source": "free-sfx-library",
+   "page": "https://github.com/Robj1925/free-sfx-library",
+   "loopable": false,
+   "variants": [
+    {
+     "file": "prepared/door_close__v1.wav",
+     "web_file": "web/door_close__v1.mp3",
+     "source_asset": "door_close__v1",
+     "duration": 0.748,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -2.06,
+     "rmsDbfs": -20.0,
+     "crestDb": 17.94
+    },
+    {
+     "file": "prepared/door_close__v2.wav",
+     "web_file": "web/door_close__v2.mp3",
+     "source_asset": "door_close__v2",
+     "duration": 0.719,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -1.66,
+     "rmsDbfs": -20.0,
+     "crestDb": 18.34
+    },
+    {
+     "file": "prepared/door_close__v3.wav",
+     "web_file": "web/door_close__v3.mp3",
+     "source_asset": "door_close__v3",
+     "duration": 0.682,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -1.33,
+     "rmsDbfs": -20.0,
+     "crestDb": 18.67
+    },
+    {
+     "file": "prepared/door_close__v4.wav",
+     "web_file": "web/door_close__v4.mp3",
+     "source_asset": "door_close__v4",
+     "duration": 0.775,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -1.91,
+     "rmsDbfs": -20.0,
+     "crestDb": 18.09
+    }
+   ],
+   "materials": []
+  },
+  {
+   "id": "step_wood",
+   "category": "footstep",
+   "description": "step wood (4 variants)",
+   "authored": "recorded",
+   "license": "CC0-1.0",
+   "author": "see licenses/plinkfx/ in source repo",
+   "source": "free-sfx-library",
+   "page": "https://github.com/Robj1925/free-sfx-library",
+   "loopable": false,
+   "variants": [
+    {
+     "file": "prepared/step_wood__v1.wav",
+     "web_file": "web/step_wood__v1.mp3",
+     "source_asset": "step_wood__v1",
+     "duration": 0.217,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -4.76,
+     "rmsDbfs": -20.0,
+     "crestDb": 15.24
+    },
+    {
+     "file": "prepared/step_wood__v2.wav",
+     "web_file": "web/step_wood__v2.mp3",
+     "source_asset": "step_wood__v2",
+     "duration": 0.172,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -5.31,
+     "rmsDbfs": -20.0,
+     "crestDb": 14.69
+    },
+    {
+     "file": "prepared/step_wood__v3.wav",
+     "web_file": "web/step_wood__v3.mp3",
+     "source_asset": "step_wood__v3",
+     "duration": 0.211,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -6.17,
+     "rmsDbfs": -20.0,
+     "crestDb": 13.83
+    },
+    {
+     "file": "prepared/step_wood__v4.wav",
+     "web_file": "web/step_wood__v4.mp3",
+     "source_asset": "step_wood__v4",
+     "duration": 0.207,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -5.13,
+     "rmsDbfs": -20.0,
+     "crestDb": 14.87
+    }
+   ],
+   "materials": [
+    "wood"
+   ]
+  },
+  {
+   "id": "metal_clang",
+   "category": "metal",
+   "description": "metal clang (4 variants)",
+   "authored": "recorded",
+   "license": "CC0-1.0",
+   "author": "see licenses/plinkfx/ in source repo",
+   "source": "free-sfx-library",
+   "page": "https://github.com/Robj1925/free-sfx-library",
+   "loopable": false,
+   "variants": [
+    {
+     "file": "prepared/metal_clang__v1.wav",
+     "web_file": "web/metal_clang__v1.mp3",
+     "source_asset": "metal_clang__v1",
+     "duration": 0.736,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -2.83,
+     "rmsDbfs": -20.0,
+     "crestDb": 17.17
+    },
+    {
+     "file": "prepared/metal_clang__v2.wav",
+     "web_file": "web/metal_clang__v2.mp3",
+     "source_asset": "metal_clang__v2",
+     "duration": 0.701,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -1.0,
+     "rmsDbfs": -21.14,
+     "crestDb": 20.14
+    },
+    {
+     "file": "prepared/metal_clang__v3.wav",
+     "web_file": "web/metal_clang__v3.mp3",
+     "source_asset": "metal_clang__v3",
+     "duration": 0.746,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -2.65,
+     "rmsDbfs": -20.0,
+     "crestDb": 17.35
+    },
+    {
+     "file": "prepared/metal_clang__v4.wav",
+     "web_file": "web/metal_clang__v4.mp3",
+     "source_asset": "metal_clang__v4",
+     "duration": 0.713,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -2.4,
+     "rmsDbfs": -20.0,
+     "crestDb": 17.6
+    }
+   ],
+   "materials": [
+    "metal"
+   ]
+  },
+  {
+   "id": "step_wood",
+   "category": "wood",
+   "description": "step wood (4 variants)",
+   "authored": "recorded",
+   "license": "CC0-1.0",
+   "author": "see licenses/plinkfx/ in source repo",
+   "source": "free-sfx-library",
+   "page": "https://github.com/Robj1925/free-sfx-library",
+   "loopable": false,
+   "variants": [
+    {
+     "file": "prepared/step_wood__v1.wav",
+     "web_file": "web/step_wood__v1.mp3",
+     "source_asset": "step_wood__v1",
+     "duration": 0.217,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -4.76,
+     "rmsDbfs": -20.0,
+     "crestDb": 15.24
+    },
+    {
+     "file": "prepared/step_wood__v2.wav",
+     "web_file": "web/step_wood__v2.mp3",
+     "source_asset": "step_wood__v2",
+     "duration": 0.172,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -5.31,
+     "rmsDbfs": -20.0,
+     "crestDb": 14.69
+    },
+    {
+     "file": "prepared/step_wood__v3.wav",
+     "web_file": "web/step_wood__v3.mp3",
+     "source_asset": "step_wood__v3",
+     "duration": 0.211,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -6.17,
+     "rmsDbfs": -20.0,
+     "crestDb": 13.83
+    },
+    {
+     "file": "prepared/step_wood__v4.wav",
+     "web_file": "web/step_wood__v4.mp3",
+     "source_asset": "step_wood__v4",
+     "duration": 0.207,
+     "loopable": false,
+     "loop": null,
+     "rate": 48000,
+     "channels": 1,
+     "peakDbfs": -5.13,
+     "rmsDbfs": -20.0,
+     "crestDb": 14.87
+    }
+   ],
+   "materials": [
+    "wood"
+   ]
+  }
+ ]
+}

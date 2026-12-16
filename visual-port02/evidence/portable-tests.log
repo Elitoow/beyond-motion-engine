@@ -1,0 +1,28 @@
+test_action_gap (__main__.Tests.test_action_gap) ... ok
+test_audio_disabled (__main__.Tests.test_audio_disabled) ... ok
+test_bad_scene (__main__.Tests.test_bad_scene) ... ok
+test_camera_ledger (__main__.Tests.test_camera_ledger) ... ok
+test_compile_immutable (__main__.Tests.test_compile_immutable) ... ok
+test_duplicate_shot (__main__.Tests.test_duplicate_shot) ... ok
+test_event_bad_actor (__main__.Tests.test_event_bad_actor) ... ok
+test_event_outside (__main__.Tests.test_event_outside) ... ok
+test_events (__main__.Tests.test_events) ... ok
+test_export_missing (__main__.Tests.test_export_missing) ... ok
+test_follow_target (__main__.Tests.test_follow_target) ... ok
+test_gap (__main__.Tests.test_gap) ... ok
+test_local_overflow (__main__.Tests.test_local_overflow) ... ok
+test_out_of_range (__main__.Tests.test_out_of_range) ... ok
+test_overlap (__main__.Tests.test_overlap) ... ok
+test_path_id (__main__.Tests.test_path_id) ... ok
+test_random (__main__.Tests.test_random) ... ok
+test_reference (__main__.Tests.test_reference) ... ok
+test_render_resume (__main__.Tests.test_render_resume) ... ok
+test_unaligned_action (__main__.Tests.test_unaligned_action) ... ok
+test_unknown_object (__main__.Tests.test_unknown_object) ... ok
+test_unknown_operator (__main__.Tests.test_unknown_operator) ... ok
+test_world_parity (__main__.Tests.test_world_parity) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 7.820s
+
+OK

@@ -1,0 +1,108 @@
+﻿<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>PAE — instrument enumeration log (browser)</title></head>
+<body>
+<pre id="result">running…</pre>
+<script>
+(function () {
+  const out = document.getElementById("result");
+  const fail = (w, d) => { out.textContent = "RESULT_START\n" + JSON.stringify(
+    { ok: false, stage: w, error: String(d) }, null, 1) + "\nRESULT_END"; };
+  window.addEventListener("error", (e) => fail("window.error",
+    (e.message || "") + " @ " + (e.filename || "") + ":" + (e.lineno || "")), true);
+  window.addEventListener("unhandledrejection", (e) =>
+    fail("unhandledrejection", (e.reason && (e.reason.stack || e.reason.message)) || e.reason));
+})();
+</script>
+<script type="module">
+/**
+ * Record the enumeration order and the selection, exactly as the renderer sees them.
+ *
+ * The question is narrow: does the browser receive the instrument samples in the same
+ * order as Node? If it does not, the five distance ties found in the bank are resolved
+ * differently and the music diverges from the first note that lands on one of them.
+ */
+import { createEngine } from "./pae.js";
+
+const out = document.getElementById("result");
+const lines = [];
+const say = (...a) => { lines.push(a.join(" ")); out.textContent = lines.join("\n"); };
+
+async function sha256(bytes) {
+  const d = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function run() {
+  const engine = await createEngine({ assetsUrl: "./assets" });
+  const id = "inst_harp";
+
+  // Exactly what the renderer does.
+  const samples = engine.bank.instrumentSounds(id, engine.sampleRate);
+  const entry = engine.bank.tryEntry(id);
+
+  const seen = [];
+  for (const [i, s] of samples.entries()) {
+    seen.push({
+      index: i,
+      midi: s.midi ?? null,
+      file: (s.note ?? "?"),
+      length: s.audio ? s.audio.length : null,
+      hash: s.audio ? (await sha256(planarBytes(s.audio))).slice(0, 16) : null,
+    });
+  }
+
+  // The selection rule the renderers use: sort by midi, then nearest by absolute
+  // distance, first encountered wins a tie.
+  const sorted = [...samples].sort((a, b) => (a.midi ?? 60) - (b.midi ?? 60));
+  const sortedOrder = sorted.map((s) => (s.note ?? "?"));
+
+  const TIE_TARGETS = [43, 67, 79, 91, 94];
+  const selection = {};
+  for (const target of [0, 43, 60, 67, 72, 79, 84, 91, 94, 127, ...TIE_TARGETS]) {
+    let best = sorted[0], bestDist = Infinity;
+    for (const s of sorted) {
+      const d = Math.abs((s.midi ?? 60) - target);
+      if (d < bestDist) { bestDist = d; best = s; }
+    }
+    selection[target] = {
+      file: (best.note ?? "?"),
+      midi: best.midi ?? null,
+      distance: bestDist,
+    };
+  }
+
+  say("RESULT_START");
+  say(JSON.stringify({
+    ok: true,
+    environment: "browser",
+    userAgent: navigator.userAgent,
+    instrument: id,
+    manifestSampleCount: entry?.samples?.length ?? null,
+    manifestOrder: (entry?.samples ?? []).map((s) => (s.note ?? s.file ?? "?")),
+    instrumentSoundsOrder: seen.map((s) => s.file),
+    samples: seen,
+    sortedOrder,
+    selection,
+  }, null, 1));
+  say("RESULT_END");
+}
+
+function planarBytes(audio) {
+  const n = audio.length * audio.numberOfChannels;
+  const f = new Float32Array(n);
+  for (let c = 0; c < audio.numberOfChannels; c++) {
+    const ch = audio.channels[c];
+    for (let i = 0; i < audio.length; i++) f[c * audio.length + i] = ch[i];
+  }
+  return new Uint8Array(f.buffer);
+}
+
+run().catch((e) => {
+  say("RESULT_START");
+  say(JSON.stringify({ ok: false, error: String((e && e.stack) || e) }, null, 1));
+  say("RESULT_END");
+});
+</script>
+</body>
+</html>

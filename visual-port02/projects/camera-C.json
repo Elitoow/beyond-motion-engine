@@ -1,0 +1,118 @@
+{
+  "version": "PME-Camera/0.1",
+  "fps": 24,
+  "frames": 576,
+  "title": "C",
+  "segments": [
+    {
+      "start": 0,
+      "end": 96,
+      "mode": "hold",
+      "camera": {
+        "zoom": 1,
+        "centerX": 320,
+        "centerY": 213
+      }
+    },
+    {
+      "start": 96,
+      "end": 132,
+      "mode": "move",
+      "camera": {
+        "zoom": 1,
+        "centerX": 320,
+        "centerY": 213
+      },
+      "to": {
+        "zoom": 1.12,
+        "centerX": 310,
+        "centerY": 215
+      },
+      "easing": "smootherstep",
+      "intent": "acompanhar esfor\u00e7o"
+    },
+    {
+      "start": 132,
+      "end": 240,
+      "mode": "follow",
+      "camera": {
+        "zoom": 1.12,
+        "centerX": 310,
+        "centerY": 215
+      },
+      "targets": [
+        "apressado",
+        "calmo"
+      ],
+      "offsetX": 0,
+      "maxOffset": 25,
+      "blendFrames": 24,
+      "intent": "acompanhar dupla"
+    },
+    {
+      "start": 240,
+      "end": 276,
+      "mode": "move",
+      "camera": {
+        "zoom": 1.12,
+        "centerX": 310,
+        "centerY": 215
+      },
+      "to": {
+        "zoom": 1,
+        "centerX": 320,
+        "centerY": 213
+      },
+      "easing": "smoothstep",
+      "intent": "revelar contraste"
+    },
+    {
+      "start": 276,
+      "end": 288,
+      "mode": "hold",
+      "camera": {
+        "zoom": 1,
+        "centerX": 320,
+        "centerY": 213
+      }
+    },
+    {
+      "start": 288,
+      "end": 384,
+      "mode": "cut",
+      "camera": {
+        "zoom": 1.18,
+        "centerX": 300,
+        "centerY": 217
+      },
+      "intent": "mudan\u00e7a intencional de tomada e orienta\u00e7\u00e3o"
+    },
+    {
+      "start": 384,
+      "end": 420,
+      "mode": "move",
+      "camera": {
+        "zoom": 1.18,
+        "centerX": 300,
+        "centerY": 217
+      },
+      "to": {
+        "zoom": 1,
+        "centerX": 320,
+        "centerY": 213
+      },
+      "easing": "smootherstep",
+      "intent": "revelar desfecho"
+    },
+    {
+      "start": 420,
+      "end": 576,
+      "mode": "hold",
+      "camera": {
+        "zoom": 1,
+        "centerX": 320,
+        "centerY": 213
+      }
+    }
+  ]
+}

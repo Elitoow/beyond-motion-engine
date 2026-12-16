@@ -1,0 +1,124 @@
+{
+  "status": "EDITORIAL_REFERENCE_ONLY_NO_AUDIO",
+  "fps": 24,
+  "sampleRate": 48000,
+  "samplesPerFrame": 2000,
+  "frames": 576,
+  "samplesPerChannel": 1152000,
+  "events": [
+    {
+      "frame": 0,
+      "sample": 0,
+      "actor": "apressado",
+      "action": "run",
+      "event": "action_start",
+      "target": null,
+      "source": "authorial action boundary"
+    },
+    {
+      "frame": 72,
+      "sample": 144000,
+      "actor": "calmo",
+      "action": "walk",
+      "event": "action_start",
+      "target": null,
+      "source": "authorial action boundary"
+    },
+    {
+      "frame": 96,
+      "sample": 192000,
+      "actor": "apressado",
+      "action": "push_resistant",
+      "event": "action_start",
+      "target": "grande",
+      "source": "authorial action boundary"
+    },
+    {
+      "frame": 96,
+      "sample": 192000,
+      "event": "cut",
+      "source": "editorial timeline; not a sound cue"
+    },
+    {
+      "frame": 157,
+      "sample": 314000,
+      "actor": "apressado",
+      "action": "push_resistant",
+      "event": "box_displacement_start",
+      "target": "grande",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    },
+    {
+      "frame": 200,
+      "sample": 400000,
+      "actor": "apressado",
+      "action": "push_resistant",
+      "event": "box_displacement_end",
+      "target": "grande",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    },
+    {
+      "frame": 240,
+      "sample": 480000,
+      "event": "cut",
+      "source": "editorial timeline; not a sound cue"
+    },
+    {
+      "frame": 288,
+      "sample": 576000,
+      "event": "cut",
+      "source": "editorial timeline; not a sound cue"
+    },
+    {
+      "frame": 336,
+      "sample": 672000,
+      "actor": "calmo",
+      "action": "lift_box",
+      "event": "action_start",
+      "target": "pequena",
+      "source": "authorial action boundary"
+    },
+    {
+      "frame": 384,
+      "sample": 768000,
+      "event": "cut",
+      "source": "editorial timeline; not a sound cue"
+    },
+    {
+      "frame": 418,
+      "sample": 836000,
+      "actor": "calmo",
+      "action": "lift_box",
+      "event": "grip_window_start",
+      "target": "pequena",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    },
+    {
+      "frame": 432,
+      "sample": 864000,
+      "actor": "apressado",
+      "action": "run",
+      "event": "action_start",
+      "target": null,
+      "source": "authorial action boundary"
+    },
+    {
+      "frame": 440,
+      "sample": 880000,
+      "actor": "calmo",
+      "action": "lift_box",
+      "event": "lift_start",
+      "target": "pequena",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    },
+    {
+      "frame": 504,
+      "sample": 1008000,
+      "actor": "calmo",
+      "action": "lift_box",
+      "event": "lift_end",
+      "target": "pequena",
+      "source": "first sampled frame at or after operator phase knot; not physical impact"
+    }
+  ]
+}

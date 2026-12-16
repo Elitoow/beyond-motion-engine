@@ -1,0 +1,22 @@
+test_actor_and_object_parity (__main__.Tests.test_actor_and_object_parity) ... ok
+test_actual_render_and_resume (__main__.Tests.test_actual_render_and_resume) ... ok
+test_all_tracks (__main__.Tests.test_all_tracks) ... ok
+test_bad_target (__main__.Tests.test_bad_target) ... ok
+test_bounds (__main__.Tests.test_bounds) ... ok
+test_determinism_reverse (__main__.Tests.test_determinism_reverse) ... ok
+test_easing (__main__.Tests.test_easing) ... ok
+test_easing_unknown (__main__.Tests.test_easing_unknown) ... ok
+test_exact_endpoint (__main__.Tests.test_exact_endpoint) ... ok
+test_explicit_cut (__main__.Tests.test_explicit_cut) ... ok
+test_follow (__main__.Tests.test_follow) ... ok
+test_frame_outside (__main__.Tests.test_frame_outside) ... ok
+test_gap (__main__.Tests.test_gap) ... ok
+test_no_audio_shift (__main__.Tests.test_no_audio_shift) ... ok
+test_silent_cut (__main__.Tests.test_silent_cut) ... ok
+test_static_exact_snapshot (__main__.Tests.test_static_exact_snapshot) ... ok
+test_wrong_clock (__main__.Tests.test_wrong_clock) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.783s
+
+OK
