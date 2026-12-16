@@ -34,13 +34,16 @@ Three different AI models were tasked with authoring, validating, and rendering 
 | **Gemini 4 Hydrogen** | [`demos/skyrim_battle_sfx.mp4`](demos/skyrim_battle_sfx.mp4) | **19m 32s** | Multi-act stick battle with synchronized SFX |
 | **DeepSeek 4.1 Flash (Freebuff)** | [`demos/stick_battle_sfx.mp4`](demos/stick_battle_sfx.mp4) | **103m 44s** | Completed full validation, SFX generation, and MP4 muxing |
 
-### Watch Inline (Gemini 4 Hydrogen & DeepSeek 4.1 Flash)
+### Inline Previews (Full Audio in `.mp4` Links Above)
 
-https://github.com/Elitoow/pavi-motion-engine/raw/main/demos/skyrim_battle_sfx.mp4
+**GPT-6.2 Sol (`11m 10s`):**
+![GPT-6.2 Sol Stick Battle Preview](demos/gpt_battle_preview.gif)
 
-https://github.com/Elitoow/pavi-motion-engine/raw/main/demos/stick_battle_sfx.mp4
+**Gemini 4 Hydrogen (`19m 32s`):**
+![Gemini 4 Hydrogen Stick Battle Preview](demos/skyrim_battle_preview.gif)
 
-https://github.com/Elitoow/pavi-motion-engine/raw/main/demos/gpt_battle_sfx.mp4
+**DeepSeek 4.1 Flash (`103m 44s`):**
+![DeepSeek 4.1 Flash Stick Battle Preview](demos/stick_battle_preview.gif)
 
 ---
 
