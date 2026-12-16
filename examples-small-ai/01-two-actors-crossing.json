@@ -49,7 +49,9 @@
         "start": 0,
         "end": 48,
         "mode": "move",
-        "camera": { "zoom": 1.0, "centerX": 320, "centerY": 205 }
+        "camera": { "zoom": 1.0, "centerX": 320, "centerY": 205 },
+        "to": { "zoom": 1.18, "centerX": 320, "centerY": 200 },
+        "easing": "smootherstep"
       },
       {
         "start": 48,
