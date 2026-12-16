@@ -1,4 +1,4 @@
-# PAVI Motion Engine (PME) — Portable Edition (`PORT-02` Visual + `PAE PORT-03` Audio)
+# Beyond Motion Engine (`PORT-02` Visual + `PAE PORT-03` Audio)
 
 > **Status:** Frozen Technical Candidate (`PORT-02` Visual Reference + `PAE PORT-03` Audio Module).  
 > Experimental, deterministic, declarative motion & audio engine developed under **Beyond Systems** by Elito Pavi (`Elitoow`) through multi-agent coordination, fixture parity verification, and independent QA.
@@ -21,6 +21,18 @@
 
 3. **Small / Free AI Authoring Examples (`examples-small-ai/`)**
    - Ready-to-use `PME-Portable/0.1` JSON scenes (`01-two-actors-crossing.json`, `02-solo-inspection-zoom.json`) and a compact prompt template designed for lightweight/free LLMs (3B–8B local or free chat tiers).
+
+---
+
+## Multi-Model Stick-Battle Benchmark (`demos/`)
+
+Three different AI models were tasked with authoring, validating, and rendering a stick-figure battle with synchronized PAE sound effects (no music) using `PORT-02` + `FFmpeg`:
+
+| Model | Output Video | Wall-Clock Time | Notes |
+| :--- | :--- | ---: | :--- |
+| **GPT-6.2 Sol** | [`demos/gpt_battle_sfx.mp4`](demos/gpt_battle_sfx.mp4) | **11m 10s** | Fastest end-to-end authoring, validation, SFX synthesis, and muxing |
+| **Gemini 4 Hydrogen** | [`demos/skyrim_battle_sfx.mp4`](demos/skyrim_battle_sfx.mp4) | **19m 32s** | Multi-act stick battle with synchronized SFX |
+| **DeepSeek 4.1 Flash (Freebuff)** | [`demos/stick_battle_sfx.mp4`](demos/stick_battle_sfx.mp4) | **103m 44s** | Completed full validation, SFX generation, and MP4 muxing |
 
 ---
 
