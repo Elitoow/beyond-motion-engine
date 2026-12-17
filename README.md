@@ -94,3 +94,10 @@ python portable/cli.py produce examples/meeting.json --out ../output
 - **Unintegrated Audiovisual `PORT-03`:** `PORT-02` (visual) and `PAE PORT-03` (audio) are published side-by-side as frozen technical candidates. A unified `PORT-03` audiovisual runtime from the Beta port was **not** completed and is intentionally not claimed.
 - **Preserved Failures & Open Audio Items:** [`audio-pae-port03/FREEZE_MANIFEST.json`](audio-pae-port03/FREEZE_MANIFEST.json) explicitly documents open audio items (`onset-anomaly`, `luma-level-match`, `true-peak`) and historical debugging failures (`cache-stale-reference`, `fixed-root`, `wrong-instrument-test`, `silent-instrument-skip`).
 - **Local Verification:** `verify_port02.py` passed **108/108 files** in the staged distribution. Full visual rendering requires installing `jsonschema`, `Pillow`, `playwright`, Chromium, and FFmpeg locally.
+
+## Project History
+
+- **Public release:** repository created 2026-12-16.
+- **Lineage:** Original development dates are not verified; the repository creation date is the only verified date.
+- **Last verified push:** 2026-12-16. Status: experimental.
+- **Development and AI assistance:** Most code was generated with AI coding assistants (including Codex, ChatGPT and Claude) under the owner's direction; some parts were written by the owner. Line-by-line authorship is not claimed. Owner's contribution: requirements, technical direction, domain knowledge, testing, quality evaluation, integration and decisions.
